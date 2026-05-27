@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)https://printrweb.netlify.app/ -->
+<html lang="en" class="scroll-smooth"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>PRINTRN | The Office</title>
+    <link rel="icon" type="image/png" href="./PRINTRN _ The Print Intern_files/print.jpg">
+    <link rel="apple-touch-icon" href="./PRINTRN _ The Print Intern_files/print.jpg">
+    <script src="./PRINTRN _ The Print Intern_files/saved_resource"></script>
+    <!-- Swiper CSS & JS -->
+    <link rel="stylesheet" href="./PRINTRN _ The Print Intern_files/swiper-bundle.min.css">
+    <script src="./PRINTRN _ The Print Intern_files/swiper-bundle.min.js.download"></script>
+    <!-- GSAP -->
+    <script src="./PRINTRN _ The Print Intern_files/gsap.min.js.download"></script>
+    <script src="./PRINTRN _ The Print Intern_files/ScrollTrigger.min.js.download"></script>
+    <script src="https://unpkg.com/@solana/web3.js@1.95.4/lib/index.iife.min.js"></script>
+    <script type="module" src="js/wallet.js"></script>
+    <script type="module" src="js/vault-nav.js"></script>
+    <script type="module" src="js/admin-dash-nav.js"></script>
+    <!-- PRINTRN Badge: fonts + composable template CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=Bungee&family=JetBrains+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="PRITRN_BADGE/badge.css?v=3">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #EF4444;
+            --accent: #F59E0B;
+            --dark: #0F172A;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-meme {
+            font-family: 'Bungee', cursive;
+        }
+
+        /* Core Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(79, 70, 229, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(79, 70, 229, 0.6);
+            }
+        }
+
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .bg-meme-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Lightbox logic */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Nav Link Effects */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .bg-dark {
+            background-color: #0D0D0D !important;
+        }
+
+        [data-typewriter] {
+            white-space: pre-wrap;
+            display: inline-block;
+            min-height: 1.5em;
+        }
+
+        /* ── Live PRINTRN Badge (composable, client-side) ── */
+        .badge-frame {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 16px 8px 18px;
+            overflow: visible;
+        }
+        .badge-frame .badge-wrap {
+            zoom: 0.84;
+            cursor: default;
+        }
+        @media (max-width: 720px) {
+            .badge-frame {
+                padding: 14px 6px 16px;
+            }
+            .badge-frame .badge-wrap {
+                zoom: 0.72;
+            }
+        }
+        @media (max-width: 520px) {
+            .badge-frame {
+                padding: 12px 4px 14px;
+            }
+            .badge-frame .badge-wrap {
+                zoom: 0.62;
+            }
+        }
+        @media (max-width: 390px) {
+            .badge-frame .badge-wrap {
+                zoom: 0.55;
+            }
+        }
+        .badge-frame .pfp,
+        .badge-frame .clearance__pip,
+        .badge-frame .field__slot--edit,
+        .badge-frame .ftr__title-slot {
+            cursor: default;
+        }
+        .badge-frame .field__edit {
+            -webkit-user-modify: read-only;
+            user-modify: read-only;
+        }
+        .badge-frame .badge-empty-state .pfp__label { color: #4a1d99; opacity: .55; }
+        .badge-frame .badge-status-pill {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            border-radius: 2px;
+            border: 1px solid rgba(0,0,0,.15);
+            padding: 6px 10px;
+            font-family: 'Archivo Black', 'Archivo', system-ui, sans-serif;
+            font-size: 14px;
+            color: #0a0a0a;
+            line-height: 1.2;
+            min-height: 50px;
+        }
+        .badge-frame .badge-status-sub {
+            display: block;
+            font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+            font-size: 9px;
+            font-weight: 400;
+            color: #4a1d99;
+            margin-top: 2px;
+            letter-spacing: .06em;
+        }
+        .badge-loading {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 999px;
+            background: rgba(0,0,0,.72);
+            color: rgba(255,255,255,.84);
+            padding: 9px 13px;
+            font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            box-shadow: 0 0 28px rgba(79,70,229,.22);
+            backdrop-filter: blur(10px);
+        }
+        .badge-loading.hidden { display: none; }
+        .badge-loading__wheel {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            border: 2px solid rgba(255,255,255,.22);
+            border-top-color: #4F46E5;
+            border-right-color: #EF4444;
+            animation: tonerSpin .85s linear infinite;
+            flex: 0 0 auto;
+        }
+        .badge-loading__dots::after {
+            content: '';
+            animation: tonerDots 1.2s steps(4, end) infinite;
+        }
+        @keyframes tonerSpin { to { transform: rotate(360deg); } }
+        @keyframes tonerDots {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75%, 100% { content: '...'; }
+        }
+        /* FIRED visual state */
+        .badge-frame.is-fired .card { box-shadow: 0 6px 30px rgba(185,28,28,.35); }
+        .badge-frame.is-fired .pfp { border-color: #b91c1c !important; border-style: solid !important; border-width: 3px !important; }
+        .badge-frame.is-fired .pfp__fired-x {
+            position: absolute; inset: 0; pointer-events: none; z-index: 4;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .badge-frame.is-fired .pfp__fired-x svg { width: 100%; height: 100%; }
+        .badge-frame.is-fired .clearance { display: none; }
+        .badge-frame.is-fired .clearance-fired {
+            display: flex; flex-direction: column;
+            background: #b91c1c; color: #fee2e2;
+            border: 1px solid #7f1d1d; padding: 6px 10px; border-radius: 2px;
+            font-family: 'Archivo Black','Archivo',system-ui,sans-serif;
+            font-size: 16px; letter-spacing: 3px; line-height: 1.1;
+            margin-top: 2px;
+        }
+        .badge-frame.is-fired .clearance-fired small {
+            display: block; font-size: 9px; letter-spacing: .06em; color: #fee2e2; opacity: .8; margin-top: 2px;
+            font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 400;
+        }
+        .badge-frame:not(.is-fired) .clearance-fired { display: none; }
+        .badge-frame.is-fired .field--department .field__edit { color: #b91c1c; }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-bottom-6{bottom:-1.5rem}.-left-1\/3{left:-33.333333%}.-top-1\/3{top:-33.333333%}.-top-10{top:-2.5rem}.left-0{left:0px}.left-4{left:1rem}.right-0{right:0px}.right-8{right:2rem}.top-0{top:0px}.top-1\/2{top:50%}.top-4{top:1rem}.top-8{top:2rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.z-\[100\]{z-index:100}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-20{margin-bottom:5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0{margin-left:0px}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-32{height:8rem}.h-48{height:12rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[600px\]{height:600px}.h-\[800px\]{height:800px}.h-full{height:100%}.max-h-0{max-height:0px}.max-h-\[90vh\]{max-height:90vh}.max-h-full{max-height:100%}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-32{width:8rem}.w-48{width:12rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-\[800px\]{width:800px}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.max-w-\[90vw\]{max-width:90vw}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-1{--tw-rotate:-1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-12{--tw-rotate:-12deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-1{--tw-rotate:1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-2{--tw-rotate:2deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-3{--tw-rotate:3deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-6{--tw-rotate:6deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-90{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-\[spin_4s_linear_infinite\]{animation:spin 4s linear infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-crosshair{cursor:crosshair}.cursor-pointer{cursor:pointer}.cursor-zoom-out{cursor:zoom-out}.select-all{-webkit-user-select:all;user-select:all}.list-none{list-style-type:none}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-12{gap:3rem}.gap-16{gap:4rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.scroll-smooth{scroll-behavior:smooth}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2\.5rem\]{border-radius:2.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-\[3rem\]{border-radius:3rem}.rounded-\[4rem\]{border-radius:4rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-8{border-width:8px}.border-\[1px\]{border-width:1px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-l-8{border-left-width:8px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#4F46E5\]{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.border-\[\#4F46E5\]\/20{border-color:rgb(79 70 229 / 0.2)}.border-\[\#4F46E5\]\/30{border-color:rgb(79 70 229 / 0.3)}.border-\[\#EF4444\]{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.bg-\[\#0F172A\]{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-\[\#4F46E5\]{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-\[\#4F46E5\]\/10{background-color:rgb(79 70 229 / 0.1)}.bg-\[\#4F46E5\]\/20{background-color:rgb(79 70 229 / 0.2)}.bg-\[\#4F46E5\]\/5{background-color:rgb(79 70 229 / 0.05)}.bg-\[\#EF4444\]{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-\[\#F59E0B\]{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-black\/20{background-color:rgb(0 0 0 / 0.2)}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-black\/95{background-color:rgb(0 0 0 / 0.95)}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-tl{background-image:linear-gradient(to top left, var(--tw-gradient-stops))}.from-\[\#0F172A\]{--tw-gradient-from:#0F172A var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#4F46E5\]\/20{--tw-gradient-from:rgb(79 70 229 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-black\/20{--tw-gradient-from:rgb(0 0 0 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-white\/5{--tw-gradient-from:rgb(255 255 255 / 0.05) var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#0F172A\]{--tw-gradient-to:#0F172A var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-10{padding:2.5rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-16{padding-left:4rem;padding-right:4rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-12{padding-bottom:3rem}.pl-16{padding-left:4rem}.pl-4{padding-left:1rem}.pr-5{padding-right:1.25rem}.pt-24{padding-top:6rem}.pt-40{padding-top:10rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-\[0\.65rem\]{font-size:0.65rem}.text-\[10px\]{font-size:10px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-\[0\.3em\]{letter-spacing:0.3em}.tracking-\[0\.5em\]{letter-spacing:0.5em}.tracking-tight{letter-spacing:-0.025em}.tracking-tighter{letter-spacing:-0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#4F46E5\]{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-\[\#EF4444\]{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/20{color:rgb(255 255 255 / 0.2)}.text-white\/40{color:rgb(255 255 255 / 0.4)}.text-white\/5{color:rgb(255 255 255 / 0.05)}.text-white\/60{color:rgb(255 255 255 / 0.6)}.text-white\/70{color:rgb(255 255 255 / 0.7)}.text-white\/80{color:rgb(255 255 255 / 0.8)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#4F46E5\]\/50{-webkit-text-decoration-color:rgb(79 70 229 / 0.5);text-decoration-color:rgb(79 70 229 / 0.5)}.decoration-\[\#EF4444\]{-webkit-text-decoration-color:#EF4444;text-decoration-color:#EF4444}.underline-offset-8{text-underline-offset:8px}.accent-\[\#4F46E5\]{accent-color:#4F46E5}.accent-\[\#EF4444\]{accent-color:#EF4444}.opacity-0{opacity:0}.opacity-10{opacity:0.1}.opacity-30{opacity:0.3}.opacity-40{opacity:0.4}.opacity-50{opacity:0.5}.opacity-60{opacity:0.6}.opacity-70{opacity:0.7}.opacity-80{opacity:0.8}.opacity-90{opacity:0.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_100px_rgba\(168\2c 85\2c 247\2c 0\.4\)\]{--tw-shadow:0 0 100px rgba(168,85,247,0.4);--tw-shadow-colored:0 0 100px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_15px_rgba\(79\2c 70\2c 229\2c 0\.5\)\]{--tw-shadow:0 0 15px rgba(79,70,229,0.5);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(79\2c 70\2c 229\2c 0\.3\)\]{--tw-shadow:0 0 20px rgba(79,70,229,0.3);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_50px_rgba\(79\2c 70\2c 229\2c 0\.3\)\]{--tw-shadow:0 0 50px rgba(79,70,229,0.3);--tw-shadow-colored:0 0 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_50px_rgba\(79\2c 70\2c 229\2c 0\.4\)\]{--tw-shadow:0 0 50px rgba(79,70,229,0.4);--tw-shadow-colored:0 0 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-\[120px\]{--tw-blur:blur(120px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_40px_rgba\(79\2c 70\2c 229\2c 0\.4\)\]{--tw-drop-shadow:drop-shadow(0 0 40px rgba(79,70,229,0.4));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-1000{transition-duration:1000ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}.selection\:bg-\[\#4F46E5\] *::selection{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#4F46E5\]::selection{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.placeholder\:opacity-20::placeholder{opacity:0.2}.open\:bg-white[open]{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.open\:text-black[open]{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.hover\:-translate-y-2:hover{--tw-translate-y:-0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-translate-y-3:hover{--tw-translate-y:-0.75rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-rotate-1:hover{--tw-rotate:-1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:rotate-0:hover{--tw-rotate:0deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:rotate-1:hover{--tw-rotate:1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#4F46E5\]:hover{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.hover\:border-\[\#EF4444\]:hover{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#4F46E5\]:hover{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#4F46E5\]\/20:hover{background-color:rgb(79 70 229 / 0.2)}.hover\:bg-\[\#EF4444\]:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.hover\:bg-black\/80:hover{background-color:rgb(0 0 0 / 0.8)}.hover\:bg-red-500\/20:hover{background-color:rgb(239 68 68 / 0.2)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-white\/5:hover{background-color:rgb(255 255 255 / 0.05)}.hover\:text-\[\#4F46E5\]:hover{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.hover\:text-black:hover{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:shadow-\[0_0_30px_rgba\(239\2c 68\2c 68\2c 0\.2\)\]:hover{--tw-shadow:0 0 30px rgba(239,68,68,0.2);--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-\[0_0_30px_rgba\(239\2c 68\2c 68\2c 0\.4\)\]:hover{--tw-shadow:0 0 30px rgba(239,68,68,0.4);--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-\[0_0_30px_rgba\(79\2c 70\2c 229\2c 0\.2\)\]:hover{--tw-shadow:0 0 30px rgba(79,70,229,0.2);--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-\[0_0_30px_rgba\(79\2c 70\2c 229\2c 0\.3\)\]:hover{--tw-shadow:0 0 30px rgba(79,70,229,0.3);--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-\[0_0_30px_rgba\(79\2c 70\2c 229\2c 0\.4\)\]:hover{--tw-shadow:0 0 30px rgba(79,70,229,0.4);--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-\[0_0_40px_rgba\(239\2c 68\2c 68\2c 0\.3\)\]:hover{--tw-shadow:0 0 40px rgba(239,68,68,0.3);--tw-shadow-colored:0 0 40px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-\[0_0_40px_rgba\(79\2c 70\2c 229\2c 0\.3\)\]:hover{--tw-shadow:0 0 40px rgba(79,70,229,0.3);--tw-shadow-colored:0 0 40px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-\[10px_10px_0px_0px_rgba\(255\2c 255\2c 255\2c 1\)\]:hover{--tw-shadow:10px 10px 0px 0px rgba(255,255,255,1);--tw-shadow-colored:10px 10px 0px 0px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-\[\#4F46E5\]\/20:hover{--tw-shadow-color:rgb(79 70 229 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.focus\:border-\[\#4F46E5\]:focus{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.focus\:border-\[\#EF4444\]:focus{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:-translate-y-2{--tw-translate-y:-0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:-rotate-6{--tw-rotate:-6deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:rotate-12{--tw-rotate:12deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:rotate-6{--tw-rotate:6deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-125{--tw-scale-x:1.25;--tw-scale-y:1.25;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:border-\[\#4F46E5\]\/30{border-color:rgb(79 70 229 / 0.3)}.group:hover .group-hover\:bg-transparent{background-color:transparent}.group:hover .group-hover\:text-\[\#4F46E5\]{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-\[\#EF4444\]{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}.group:hover .group-hover\:grayscale-0{--tw-grayscale:grayscale(0);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.group[data-open="true"] .group-data-\[open\=true\]\:rotate-45{--tw-rotate:45deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:-left-6{left:-1.5rem}.sm\:-right-10{right:-2.5rem}.sm\:block{display:block}.sm\:min-w-\[280px\]{min-width:280px}.sm\:max-w-xs{max-width:20rem}.sm\:-rotate-2{--tw-rotate:-2deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.sm\:rotate-3{--tw-rotate:3deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.sm\:flex-row{flex-direction:row}.sm\:gap-4{gap:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-4{padding-top:1rem;padding-bottom:1rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:col-span-1{grid-column:span 1 / span 1}.md\:ml-12{margin-left:3rem}.md\:ml-24{margin-left:6rem}.md\:block{display:block}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-start{align-items:flex-start}.md\:justify-start{justify-content:flex-start}.md\:p-4{padding:1rem}.md\:text-left{text-align:left}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-7xl{font-size:4.5rem;line-height:1}.md\:text-8xl{font-size:6rem;line-height:1}.md\:text-9xl{font-size:8rem;line-height:1}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}.md\:text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.md\:opacity-100{opacity:1}}@media (min-width: 1024px){.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:mt-0{margin-top:0px}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:items-start{align-items:flex-start}.lg\:justify-start{justify-content:flex-start}.lg\:text-left{text-align:left}.lg\:text-9xl{font-size:8rem;line-height:1}}</style><style id="printrn-badge-font-lock">#badge-frame .badge-wrap{font-family:'Archivo',system-ui,sans-serif!important}#badge-frame .field__label,#badge-frame .field__edit,#badge-frame .hdr__logo,#badge-frame .clockin__txt,#badge-frame .status__label,#badge-frame .ftr__title-slot .field__edit,#badge-frame .ftr__title>small{font-family:'Archivo Black','Archivo',system-ui,sans-serif!important}#badge-frame .pfp__label,#badge-frame .badge-status-sub{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace!important}</style></head>
+
+<body class="selection:bg-[#4F46E5] selection:text-white overflow-x-hidden relative min-h-screen w-full">
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-[#0F172A] z-[100] flex flex-col items-center justify-center transition-all duration-1000 ease-in-out opacity-0 pointer-events-none">
+        <div class="relative flex items-center justify-center mb-8">
+            <!-- Elegant SVG Ring -->
+            <svg class="w-48 h-48 animate-[spin_4s_linear_infinite]" viewBox="0 0 100 100">
+                <circle class="text-white/5" stroke-width="2" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50"></circle>
+                <circle class="text-[#4F46E5] transition-all duration-500 ease-out" stroke-width="2" stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50"></circle>
+            </svg>
+            <img src="./PRINTRN _ The Print Intern_files/print.jpg" alt="Loading" class="absolute w-32 h-32 rounded-full border-2 border-white/10 shadow-[0_0_50px_rgba(79,70,229,0.3)]">
+        </div>
+        <div class="overflow-hidden">
+            <h2 id="preloader-text" class="text-sm sm:text-base font-bold text-white tracking-[0.5em] uppercase text-center px-4 opacity-0 transform translate-y-4" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+                Waking Up the Intern...</h2>
+        </div>
+    </div>
+
+
+    <!-- Nav -->
+        <script src="./js/site-nav.js"></script>
+
+
+    <section id="office" class="relative pt-40 pb-24 bg-dark overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(79,70,229,0.24),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(239,68,68,0.14),transparent_32%)] pointer-events-none"></div>
+        <div class="container mx-auto px-4 relative z-10 max-w-6xl">
+            <div class="text-center mb-10">
+                <h1 class="text-6xl md:text-9xl font-meme leading-none mb-4">EMPLOYEE <span class="text-[#4F46E5]">BADGE</span></h1>
+                <p class="text-xl text-white/70 max-w-3xl mx-auto">Upload your face. We slap a PRINTRN hat on it and stamp you onto an official Employee Badge. Department score, clearance level, and burn status all read from your $PRINTRN wallet.</p>
+                <p class="text-sm text-white/40 max-w-2xl mx-auto mt-4 font-bold uppercase tracking-widest">Hold or stake at least <span id="gate-threshold" class="text-white/70">$10</span> in $PRINTRN to enter · <span class="text-white/70">One badge per wallet</span> — first time: pick a PFP, PRINTRN IT, then <span class="text-white/70">MINT BADGE</span>. After that, only <span class="text-white/70">UPDATE BADGE</span> (same cNFT, new art/traits). · <span class="text-white/70">Badges printed</span> <span id="badges-printed" class="text-white/90 tabular-nums">—</span></p>
+            </div>
+
+            <p class="text-center mb-8 text-[11px] font-bold uppercase tracking-widest leading-relaxed">
+                <span id="wallet-eligibility" class="text-white/40">Restoring previous session…</span>
+                <button id="connect-wallet" class="hidden ml-3 underline decoration-[#4F46E5]/60 underline-offset-4 hover:text-white text-white/50">Refresh balance</button>
+            </p>
+            <span id="wallet-label" class="hidden"></span>
+
+            <div class="flex flex-col gap-8 items-stretch">
+                <div id="badge-frame" class="badge-frame mx-auto w-full max-w-3xl min-h-[560px] rounded-[2.5rem] border border-white/10 bg-black/40">
+                        <div id="badge-loading" class="badge-loading hidden" aria-live="polite">
+                            <span class="badge-loading__wheel" aria-hidden="true"></span>
+                            <span><span id="badge-loading-text">GOING TO GET TONER</span><span class="badge-loading__dots"></span></span>
+                        </div>
+                        <!-- Composable PRINTRN Badge (mirrors PRITRN_BADGE template) -->
+                        <div class="badge-wrap">
+                            <div class="sleeve">
+                                <div class="sleeve__holes">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="card">
+                                    <div class="hdr">
+                                        <div class="hdr__logo">printrn</div>
+                                        <div class="hdr__globe" style="margin-left:auto;"></div>
+                                    </div>
+                                    <div class="hdr__strip" id="badge-barcode-top"></div>
+
+                                    <div class="main">
+                                        <div id="badge-pfp" class="pfp" role="img" aria-label="Badge photo">
+                                            <div class="pfp__corner">{pfp}</div>
+                                            <div class="pfp__icon"></div>
+                                            <div class="pfp__label">SYSTEM<br>PRINTRN IMAGE</div>
+                                            <div class="pfp__fired-x" aria-hidden="true">
+                                                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                                                    <line x1="6" y1="6" x2="94" y2="94" stroke="#b91c1c" stroke-width="10" stroke-linecap="round"/>
+                                                    <line x1="94" y1="6" x2="6" y2="94" stroke="#b91c1c" stroke-width="10" stroke-linecap="round"/>
+                                                    <line x1="6" y1="6" x2="94" y2="94" stroke="#fee2e2" stroke-width="3" stroke-linecap="round"/>
+                                                    <line x1="94" y1="6" x2="6" y2="94" stroke="#fee2e2" stroke-width="3" stroke-linecap="round"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="fields">
+                                            <div class="field field--name">
+                                                <div class="field__label">EMPLOYEE</div>
+                                                <div class="field__slot field__slot--lg is-empty">
+                                                    <span id="badge-name" class="field__edit" data-ph="{name}"></span>
+                                                </div>
+                                            </div>
+                                            <div class="field">
+                                                <div class="field__label">COLLECTION #</div>
+                                                <div class="field__slot is-empty">
+                                                    <span id="badge-tokenid" class="field__edit" data-ph="{token_id}"></span>
+                                                </div>
+                                            </div>
+                                            <div class="field field--department">
+                                                <div class="field__label">DEPARTMENT SCORE</div>
+                                                <div class="field__slot is-empty">
+                                                    <span id="badge-department" class="field__edit" data-ph="{department_score}"></span>
+                                                </div>
+                                            </div>
+                                            <div class="field">
+                                                <div class="field__label">CLEARANCE LEVEL</div>
+                                                <div id="badge-clearance" class="clearance">
+                                                    <span class="clearance__pip" data-pip="1"></span>
+                                                    <span class="clearance__pip" data-pip="2"></span>
+                                                    <span class="clearance__pip" data-pip="3"></span>
+                                                    <span class="clearance__pip" data-pip="4"></span>
+                                                    <span class="clearance__pip" data-pip="5"></span>
+                                                </div>
+                                                <div class="clearance-fired">FIRED<small>ACCESS REVOKED — NO PRINTRN</small></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="sub">
+                                        <div class="clockin">
+                                            <img class="clockin__mascot" src="PRITRN_BADGE/assets/mascot-cutout.png" alt="">
+                                            <div class="clockin__txt">CLOCK IN.<br>PRINT.<br>WIN.</div>
+                                        </div>
+                                        <div class="status">
+                                            <div class="status__head">
+                                                <div class="status__label">STATUS</div>
+                                                <div class="status__stripes">
+                                                    <span></span><span></span><span></span><span></span>
+                                                </div>
+                                            </div>
+                                            <div id="badge-status" class="badge-status-pill" style="background:#d9cdf2;">
+                                                <div>
+                                                    <span id="badge-status-name">UNVERIFIED</span>
+                                                    <span class="badge-status-sub" id="badge-status-sub">0.000% OF SUPPLY BURNED</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="ftr">
+                                        <div class="ftr__printer"><div class="ftr__paper"></div></div>
+                                        <div class="ftr__title">
+                                            <div class="ftr__title-slot is-empty">
+                                                <span id="badge-title" class="field__edit" data-ph="{title}"></span>
+                                            </div>
+                                            <small>OF PRINTRN</small>
+                                        </div>
+                                        <div>
+                                            <div class="ftr__slogan">ALL PAPER. NO SLEEP.</div>
+                                            <div class="ftr__barcode hdr__barcode" id="badge-barcode-bottom"></div>
+                                        </div>
+                                    </div>
+                                    <div class="wear"></div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+
+                <!-- Generator: upload PFP + employee name + PRINTRN IT -->
+                <div id="office-hat-panel" class="glass rounded-[2.5rem] border border-white/10 p-6 mx-auto w-full max-w-3xl scroll-mt-28">
+                    <div class="mb-5 rounded-2xl border border-white/10 bg-black/25 p-4">
+                        <button id="burner-mode-toggle" type="button" class="w-full flex items-center justify-between gap-4 text-left">
+                            <span>
+                                <span class="block text-[10px] font-bold uppercase tracking-widest text-white/40">Security option</span>
+                                <span class="block mt-1 text-sm font-bold uppercase tracking-widest text-white/70">I don't trust you dev mode</span>
+                            </span>
+                            <span id="burner-mode-state" class="rounded-full border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/40">Off</span>
+                        </button>
+                        <div id="burner-mode-fields" class="hidden mt-4 grid gap-2">
+                            <label class="block">
+                                <span class="block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2">Main wallet to badge + receive NFTs</span>
+                                <input id="badge-wallet" class="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-3 font-mono text-xs text-white outline-none focus:border-[#4F46E5]" placeholder="Paste your real wallet address">
+                            </label>
+                            <p class="text-[10px] leading-relaxed text-white/35 font-bold uppercase tracking-widest">Connect a burner in the nav. The burner signs and pays the gas. This pasted wallet provides traits and receives the PFP + badge NFTs.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-4 md:items-end">
+                        <label class="flex-1 block cursor-pointer">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2">Source image</span>
+                            <span class="flex items-center justify-center gap-2 border-2 border-dashed border-white/15 rounded-2xl px-4 py-4 text-sm font-bold uppercase tracking-widest text-white/60 hover:border-[#4F46E5] hover:bg-white/5 transition-all">
+                                <span class="text-2xl leading-none">+</span>
+                                <span id="ai-image-filename">Choose PFP</span>
+                            </span>
+                            <input type="file" id="ai-image-upload" class="hidden" accept="image/*">
+                        </label>
+                        <label class="flex-1 block">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2">Employee name</span>
+                            <input id="employee-name" class="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-[14px] font-mono text-sm text-white outline-none focus:border-[#4F46E5]" maxlength="32" placeholder="Defaults to your wallet">
+                        </label>
+                        <button id="ai-printrn-button" class="md:w-auto w-full bg-[#4F46E5] text-white px-8 py-4 rounded-2xl font-meme text-lg hover:bg-white hover:text-black transition-all disabled:opacity-40 disabled:cursor-not-allowed" disabled>PRINTRN IT</button>
+                    </div>
+                    <p id="ai-status" class="mt-3 text-xs text-white/40 font-bold uppercase tracking-widest min-h-4"></p>
+                </div>
+
+                <p id="mint-status" class="mx-auto w-full max-w-3xl text-xs text-white/40 font-bold uppercase tracking-widest min-h-4"></p>
+                <div id="mint-attach-row" class="hidden mx-auto w-full max-w-3xl mt-3 rounded-2xl border border-amber-500/25 bg-amber-500/5 p-4 space-y-3">
+                    <p class="text-xs text-white/60 leading-relaxed">Mint signed in wallet but this page errored? Paste the <strong class="text-white/80">mint transaction signature</strong> here, then tap <strong class="text-white/80">Link mint</strong>.</p>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+                        <input type="text" id="mint-attach-signature" autocomplete="off" placeholder="Mint transaction signature…" class="flex-1 min-w-0 bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white/90 placeholder:text-white/25 focus:outline-none focus:border-[#4F46E5]/60">
+                        <button type="button" id="mint-attach-button" class="shrink-0 bg-[#4F46E5] text-white px-5 py-2 rounded-xl font-meme text-xs hover:bg-white hover:text-black transition-all">ATTACH MINT TX</button>
+                    </div>
+                    <p id="mint-attach-status" class="text-[10px] font-bold uppercase tracking-widest text-white/40 min-h-4"></p>
+                </div>
+                <div id="mint-result" class="hidden mx-auto w-full max-w-3xl text-sm font-mono break-all bg-black/50 rounded-2xl p-4 border border-white/10"></div>
+            </div>
+        </div>
+    </section>
+    <!-- Legacy meme generator (hidden) -->
+    <section id="legacy-office" class="hidden" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <div class="absolute inset-0 bg-[#4F46E5]/5 pointer-events-none"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+                <!-- Preview Area -->
+                <div class="glass p-6 rounded-[3rem] border border-white/10 shadow-2xl relative flex flex-col">
+                    <div id="meme-canvas-container" class="aspect-square w-full bg-black/40 rounded-[2rem] overflow-hidden relative flex items-center justify-center border-4 border-[#4F46E5]/20 group cursor-crosshair">
+                        <canvas id="meme-canvas" class="max-w-full max-h-full rounded-2xl" width="800" height="800"></canvas>
+                        <!-- Interaction Overlay -->
+                        <div class="absolute inset-0 pointer-events-none border-2 border-transparent group-hover:border-[#4F46E5]/30 transition-colors"></div>
+                        <div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[#4F46E5] uppercase tracking-widest pointer-events-none">
+                            Live Preview // Active
+                        </div>
+                    </div>
+                    <div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 px-4">
+                        <div class="flex flex-wrap gap-3 justify-center">
+                            <button id="download-meme" class="bg-white text-black px-8 py-4 rounded-2xl font-meme text-xs hover:bg-[#4F46E5] hover:text-white transition-all flex items-center gap-2 shadow-xl hover:shadow-[#4F46E5]/20">
+                                📥 DOWNLOAD MEME
+                            </button>
+                        </div>
+                        <p class="text-[9px] opacity-40 uppercase font-bold tracking-widest text-right leading-tight hidden sm:block">
+                            Engine v2.2<br>
+                            <span class="text-[#4F46E5]">PRINTRN_CORE</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Controls Area -->
+                <div class="flex flex-col gap-6">
+                    <!-- Text Controls -->
+                    <div class="glass p-8 rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-white/5 to-transparent">
+                        <h4 class="font-meme text-xl mb-6 text-[#EF4444] uppercase tracking-tighter flex items-center gap-3">
+                            <span class="w-2 h-2 bg-[#EF4444] rounded-full animate-pulse"></span>
+                            Text Commands
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[10px] font-bold opacity-30 uppercase tracking-widest">Top</span>
+                                <input type="text" id="meme-text-top" placeholder="TOP TEXT..." class="w-full bg-black/50 border-2 border-white/10 rounded-2xl py-5 pl-16 pr-5 font-meme text-lg focus:outline-none focus:border-[#4F46E5] transition-colors placeholder:opacity-20 uppercase">
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[10px] font-bold opacity-30 uppercase tracking-widest">Btm</span>
+                                <input type="text" id="meme-text-bottom" placeholder="BOTTOM TEXT..." class="w-full bg-black/50 border-2 border-white/10 rounded-2xl py-5 pl-16 pr-5 font-meme text-lg focus:outline-none focus:border-[#EF4444] transition-colors placeholder:opacity-20 uppercase">
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button id="random-meme" class="flex-1 bg-white/5 border border-white/10 px-4 py-3 rounded-xl font-meme text-xs hover:bg-[#4F46E5]/20 transition-all uppercase tracking-widest">
+                                🎲 Random Prompt
+                            </button>
+                            <button id="clear-text" class="px-4 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-red-500/20 transition-all">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Situation Selection -->
+                    <div class="glass p-8 rounded-[2.5rem] border border-white/10">
+                        <h4 class="font-meme text-xl mb-6 text-[#4F46E5] uppercase tracking-tighter">Situational Matrix</h4>
+                        <div class="grid grid-cols-4 gap-3">
+                            <button class="situation-btn relative aspect-square rounded-xl overflow-hidden border-2 border-transparent hover:border-[#4F46E5] transition-all group active" data-bg="images/meme1.jpg">
+                                <img src="./PRINTRN _ The Print Intern_files/meme1.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" alt="S1">
+                                <div class="absolute inset-0 bg-[#4F46E5]/20 group-hover:bg-transparent"></div>
+                            </button>
+                            <button class="situation-btn relative aspect-square rounded-xl overflow-hidden border-2 border-transparent hover:border-[#4F46E5] transition-all group" data-bg="images/meme2.jpg">
+                                <img src="./PRINTRN _ The Print Intern_files/meme2.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" alt="S2">
+                                <div class="absolute inset-0 bg-[#4F46E5]/20 group-hover:bg-transparent"></div>
+                            </button>
+                            <button class="situation-btn relative aspect-square rounded-xl overflow-hidden border-2 border-transparent hover:border-[#4F46E5] transition-all group" data-bg="images/meme3.jpg">
+                                <img src="./PRINTRN _ The Print Intern_files/meme3.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" alt="S3">
+                                <div class="absolute inset-0 bg-[#4F46E5]/20 group-hover:bg-transparent"></div>
+                            </button>
+                            <!-- Upload BG -->
+                            <label class="relative aspect-square rounded-xl overflow-hidden border-2 border-dashed border-white/20 hover:border-[#4F46E5] transition-all cursor-pointer flex flex-col items-center justify-center gap-1 group bg-white/5 hover:bg-white/10">
+                                <input type="file" id="upload-bg" class="hidden" accept="image/*">
+                                <span class="text-xl group-hover:scale-110 transition-transform">➕</span>
+                                <span class="text-[8px] font-bold opacity-40 uppercase tracking-tighter">Custom</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Intern Positioning -->
+                    <div class="glass p-8 rounded-[2.5rem] border border-white/10 flex-1">
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">🎩</span>
+                                <h4 class="font-meme text-xl text-white uppercase tracking-tighter">Hat Calibration</h4>
+                            </div>
+                            <span class="px-2 py-1 bg-[#4F46E5]/20 text-[#4F46E5] text-[10px] font-black rounded border border-[#4F46E5]/30 animate-pulse">AUTO-DRAG ON</span>
+                        </div>
+                        
+                        <div class="space-y-6">
+                             <div class="space-y-2">
+                                 <div class="flex justify-between text-[10px] font-bold uppercase tracking-widest opacity-50">
+                                     <span>📏 Scale</span>
+                                     <span id="val-scale">0.50x</span>
+                                 </div>
+                                 <input type="range" id="intern-scale" min="0.1" max="2.0" step="0.01" value="0.5" class="w-full accent-[#4F46E5] bg-white/10 rounded-lg h-2 appearance-none cursor-pointer">
+                             </div>
+                             <div class="grid grid-cols-2 gap-4">
+                                 <div class="space-y-2">
+                                     <div class="flex justify-between text-[10px] font-bold uppercase tracking-widest opacity-50">
+                                         <span>🔄 Rotate</span>
+                                         <span id="val-rotate">0°</span>
+                                     </div>
+                                     <input type="range" id="intern-rotate" min="-180" max="180" step="1" value="0" class="w-full accent-[#EF4444] bg-white/10 rounded-lg h-2 appearance-none cursor-pointer">
+                                 </div>
+                                 <div class="space-y-2">
+                                     <div class="flex justify-between text-[10px] font-bold uppercase tracking-widest opacity-50">
+                                         <span>✨ Opacity</span>
+                                         <span id="val-opacity">100%</span>
+                                     </div>
+                                     <input type="range" id="intern-opacity" min="0" max="1" step="0.01" value="1" class="w-full accent-[#4F46E5] bg-white/10 rounded-lg h-2 appearance-none cursor-pointer">
+                                 </div>
+                             </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-white/5 flex gap-4">
+                             <button id="flip-intern" class="flex-1 bg-white/5 py-4 rounded-2xl text-[10px] font-bold uppercase tracking-widest hover:bg-[#4F46E5] hover:text-white transition-all border border-white/10 shadow-lg">Flip Hat</button>
+                             <button id="reset-intern" class="flex-1 bg-white/5 py-4 rounded-2xl text-[10px] font-bold uppercase tracking-widest hover:bg-[#EF4444] hover:text-white transition-all border border-white/10 shadow-lg">Reset Hat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <footer class="pt-24 pb-12 bg-dark border-t border-white/10 relative overflow-hidden">
+        <div class="absolute -top-1/3 -left-1/3 w-[800px] h-[800px] bg-[#4F46E5]/05 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-4 gap-12 text-center md:text-left items-center md:items-start border-b border-white/10 pb-12 mb-12">
+                <div class="md:col-span-1 flex flex-col items-center md:items-start">
+                    <div class="flex items-center gap-4 mb-8">
+                        <img src="./PRINTRN _ The Print Intern_files/print.jpg" alt="PRINTRN Footer Logo" class="w-16 h-16 rounded-full border-2 border-[#4F46E5] shadow-[0_0_20px_rgba(79,70,229,0.3)]">
+                        <div class="text-4xl font-meme tracking-tighter">PRINTRN</div>
+                    </div>
+                    <p class="text-sm opacity-50 font-bold uppercase tracking-widest italic">JUST AN PRINTR INTERN</p>
+                </div>
+                <div class="md:col-span-1">
+                    <h5 class="font-meme text-lg text-[#4F46E5] mb-6 underline underline-offset-8 decoration-[#4F46E5]/50">NAVIGATION</h5>
+                    <ul class="space-y-4 font-bold text-sm tracking-widest uppercase opacity-70">
+                        <li><a href="index.html" class="hover:text-[#4F46E5] transition-colors">Home</a></li>
+                        <li><a href="office.html" class="hover:text-[#4F46E5] transition-colors">Office</a></li>
+                        <li><a href="game.html" class="hover:text-[#4F46E5] transition-colors">Printr Office</a></li>
+                        <li><a href="leaderboard.html" class="hover:text-[#4F46E5] transition-colors">Leaderboard</a></li>
+                        <li><a href="vault.html" class="hover:text-[#4F46E5] transition-colors hidden printrn-vault-nav">Vault</a></li>
+                        <li><a href="admin-dashboard.html" class="hover:text-[#4F46E5] transition-colors hidden printrn-admin-dash-nav">Admin</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-1">
+                    <h5 class="font-meme text-lg text-[#4F46E5] mb-6 underline underline-offset-8 decoration-[#4F46E5]/50">COMMS</h5>
+                    <div class="flex justify-center md:justify-start gap-6">
+                        <a href="https://t.me/printrn" target="_blank" aria-label="Telegram" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-[#4F46E5] hover:text-white transition-all transform hover:scale-110 shadow-lg"><svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor" aria-hidden="true"><path d="M22.05 1.577a.387.387 0 0 0-.41-.06L.483 9.797a.386.386 0 0 0 .033.732l5.836 1.832 13.275-9.385c.234-.155.475-.146.32.02L8.79 14.66l-.293 6.355c.198 0 .284-.09.392-.196l3.355-3.245 6.057 4.474c1.11.611 1.9.295 2.176-1.03L22.122 2.05a1.198 1.198 0 0 0-.072-.473z"/></svg></a>
+                        <a href="https://x.com/printrintrn" target="_blank" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-[#4F46E5] hover:text-white transition-all transform hover:scale-110 shadow-lg"><span class="text-xl">𝕏</span></a>
+                    </div>
+                </div>
+                <div class="md:col-span-1">
+                    <p class="text-white/40 text-xs leading-relaxed uppercase font-bold tracking-widest">$PRINTRN is a meme project with no intrinsic value or expectation of financial return. We're just printing memes on Solana. High risk, high vibes. Not financial advice.</p>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 text-center">
+                <p class="text-white/20 text-[10px] font-bold uppercase tracking-[0.5em]">© 2026 PRINTRN OFFICE OPERATIONS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()" class="cursor-zoom-out backdrop-blur-md">
+        <div id="lightbox-content" class="max-w-[90vw] max-h-[90vh] rounded-[2rem] overflow-hidden shadow-[0_0_100px_rgba(168,85,247,0.4)] border border-white/20 transform scale-90 transition-transform duration-300">
+            <img id="lightbox-img" src="" alt="Enlarged Archive" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+
+    <!-- Scripts -->
+    <script>
+        // Preloader is initialized hidden in markup; no load-time animation needed.
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuClose = document.getElementById('mobile-menu-close');
+        const menu = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMenu(show) {
+            if (show) {
+                menu.classList.remove('hidden');
+                setTimeout(() => {
+                    menu.classList.add('flex');
+                    menu.classList.remove('opacity-0');
+                    menu.classList.add('opacity-100');
+                }, 10);
+            } else {
+                menu.classList.remove('opacity-100');
+                menu.classList.add('opacity-0');
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                    menu.classList.remove('flex');
+                }, 500);
+            }
+        }
+
+        menuBtn.addEventListener('click', () => toggleMenu(true));
+        menuClose.addEventListener('click', () => toggleMenu(false));
+        menuLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+        // === PRINTRN office client (wallet gate + AI + mint) ===
+        const els = {
+            gateThreshold: document.getElementById('gate-threshold'),
+            burnUsd: document.getElementById('burn-usd'),
+            badgesPrinted: document.getElementById('badges-printed'),
+            walletLabel: document.getElementById('wallet-label'),
+            walletEligibility: document.getElementById('wallet-eligibility'),
+            connectButton: document.getElementById('connect-wallet'),
+            burnerModeToggle: document.getElementById('burner-mode-toggle'),
+            burnerModeState: document.getElementById('burner-mode-state'),
+            burnerModeFields: document.getElementById('burner-mode-fields'),
+            badgeWallet: document.getElementById('badge-wallet'),
+            employeeName: document.getElementById('employee-name'),
+            upload: document.getElementById('ai-image-upload'),
+            imageFilename: document.getElementById('ai-image-filename'),
+            printrnButton: document.getElementById('ai-printrn-button'),
+            printrnStatus: document.getElementById('ai-status'),
+            mintStatus: document.getElementById('mint-status'),
+            mintResult: document.getElementById('mint-result'),
+            badgeFrame: document.getElementById('badge-frame'),
+            badgeLoading: document.getElementById('badge-loading'),
+            badgeLoadingText: document.getElementById('badge-loading-text'),
+            badgePfp: document.getElementById('badge-pfp'),
+            badgeName: document.getElementById('badge-name'),
+            badgeTokenId: document.getElementById('badge-tokenid'),
+            badgeDepartment: document.getElementById('badge-department'),
+            badgeClearance: document.getElementById('badge-clearance'),
+            badgeStatusName: document.getElementById('badge-status-name'),
+            badgeStatusSub: document.getElementById('badge-status-sub'),
+            badgeStatus: document.getElementById('badge-status'),
+            badgeTitle: document.getElementById('badge-title'),
+            badgeBarcodeTop: document.getElementById('badge-barcode-top'),
+            badgeBarcodeBottom: document.getElementById('badge-barcode-bottom'),
+            mintAttachRow: document.getElementById('mint-attach-row'),
+            mintAttachSignature: document.getElementById('mint-attach-signature'),
+            mintAttachButton: document.getElementById('mint-attach-button'),
+            mintAttachStatus: document.getElementById('mint-attach-status'),
+        };
+
+        if (els.mintAttachButton) {
+            els.mintAttachButton.addEventListener('click', () => {
+                runMintAttachFromSignature().catch((err) => {
+                    if (els.mintAttachStatus) els.mintAttachStatus.textContent = humanizeApiError(err?.message) || 'link failed';
+                });
+            });
+        }
+
+        const state = {
+            walletProvider: null,
+            walletAddress: null,
+            auth: null,
+            eligible: false,
+            selectedFile: null,
+            mintId: null,
+            burnUsd: 5,
+            gateThresholdUsd: 10,
+            gate: null,
+            burnerMode: false,
+            /** Object URL for raw PFP preview when user is not gate-eligible. */
+            previewObjectUrl: null,
+            // Guard so we don't fire /api/printrn twice for the same file when
+            // both the upload handler and a later gate-check both decide
+            // "looks ready, auto-run".
+            printrnInFlight: false,
+            /** True when API reports at least one minted badge for the current badge wallet (one-mint policy). */
+            walletHasMintedBadge: false,
+            /** Set after /api/mint/finalize succeeds (same PFP session). */
+            mintSucceeded: false,
+            /** Finalize failed but mintId still valid — button retries finalize only. */
+            mintFinalizeFailed: false,
+            /** Polling Helius/resync after a mint error to detect on-chain badge. */
+            mintRecoverySearching: false,
+            /** cNFT asset id from DB when traits say this wallet already minted (resync-status can lag or fail). */
+            traitMintedAssetId: null,
+        };
+
+        let _mintRecoveryPollTimer = null;
+        function stopMintChainRecoveryPoll() {
+            if (_mintRecoveryPollTimer) {
+                clearInterval(_mintRecoveryPollTimer);
+                _mintRecoveryPollTimer = null;
+            }
+            state.mintRecoverySearching = false;
+        }
+
+        /** After mint/confirm errors, briefly poll resync-status so we flip to Update if the tx already landed. */
+        function startMintChainRecoveryPoll() {
+            stopMintChainRecoveryPoll();
+            const wallet = getBadgeWalletForRequest() || state.walletAddress;
+            if (!wallet) return;
+            state.mintRecoverySearching = true;
+            els.printrnStatus.textContent = 'LOOKING FOR BADGE ON-CHAIN…';
+            updatePrintrnButton();
+            void loadResyncStatus();
+            let n = 0;
+            _mintRecoveryPollTimer = setInterval(async () => {
+                n += 1;
+                await loadResyncStatus();
+                if (state.walletHasMintedBadge || n >= 18) {
+                    stopMintChainRecoveryPoll();
+                    if (!state.walletHasMintedBadge && state.mintFinalizeFailed) {
+                        els.printrnStatus.textContent = 'MINT FAILED · TAP RETRY MINT';
+                    }
+                    updatePrintrnButton();
+                }
+            }, 1200);
+        }
+
+        const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+        function bs58Encode(bytes) {
+            let zeros = 0;
+            while (zeros < bytes.length && bytes[zeros] === 0) zeros++;
+            const digits = [];
+            for (let i = zeros; i < bytes.length; i++) {
+                let carry = bytes[i];
+                for (let j = 0; j < digits.length; j++) {
+                    carry += digits[j] << 8;
+                    digits[j] = carry % 58;
+                    carry = (carry / 58) | 0;
+                }
+                while (carry) { digits.push(carry % 58); carry = (carry / 58) | 0; }
+            }
+            let out = '';
+            for (let i = 0; i < zeros; i++) out += '1';
+            for (let i = digits.length - 1; i >= 0; i--) out += BASE58_ALPHABET[digits[i]];
+            return out;
+        }
+
+        function base64FromBytes(bytes) {
+            let binary = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunk) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+            }
+            return btoa(binary);
+        }
+
+        function bytesFromBase64(base64) {
+            const bin = atob(base64);
+            const out = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+            return out;
+        }
+
+        function formatNumber(value, { decimals = 0, compact = false } = {}) {
+            if (!Number.isFinite(value)) return '—';
+            return new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals,
+                notation: compact ? 'compact' : 'standard',
+            }).format(value);
+        }
+
+        function formatUsd(value, decimals = 2) {
+            if (!Number.isFinite(value)) return '$—';
+            return '$' + new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals,
+            }).format(value);
+        }
+
+        function getBadgeWalletForRequest() {
+            if (!state.burnerMode) return state.walletAddress || '';
+            return (els.badgeWallet?.value || '').trim();
+        }
+
+        /** Main wallet for gate / Helius reads. Normal mode: office state, else live adapter (avoids empty wallet after extension hiccups). Burner: pasted main only. */
+        function resolveHoldingsWallet() {
+            if (state.burnerMode) return (els.badgeWallet?.value || '').trim();
+            const fromState = (state.walletAddress || '').trim();
+            if (fromState) return fromState;
+            return (getAdapter()?.address || '').trim();
+        }
+
+        function syncOfficeWalletFromAdapterIfPossible() {
+            if (state.burnerMode) return;
+            const addr = (getAdapter()?.address || '').trim();
+            if (!addr) return;
+            if (!(state.walletAddress || '').trim()) {
+                state.walletAddress = addr;
+                if (els.walletLabel) els.walletLabel.textContent = state.walletAddress;
+            }
+        }
+
+        function validBase58Address(value) {
+            return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test((value || '').trim());
+        }
+
+        function setBurnerMode(enabled) {
+            state.burnerMode = !!enabled;
+            els.burnerModeFields.classList.toggle('hidden', !state.burnerMode);
+            els.burnerModeState.textContent = state.burnerMode ? 'On' : 'Off';
+            els.burnerModeState.className = state.burnerMode
+                ? 'rounded-full border border-[#4F46E5]/40 bg-[#4F46E5]/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white'
+                : 'rounded-full border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/40';
+            if (state.burnerMode) {
+                setEligibilityText('Burner mode: paste your main wallet, then connect a burner.', false);
+            } else if (!state.walletAddress) {
+                setEligibilityText('Connect a wallet (top right) to enter the office.', false);
+            }
+            // Reset the badge preview to follow whichever wallet now drives
+            // traits: the pasted main wallet (burner mode) or the connected
+            // signer (regular mode). Avoid leaking the burner's traits.
+            const traitSource = getBadgeWalletForRequest();
+            if (state.burnerMode) {
+                if (validBase58Address(traitSource)) {
+                    refreshBadgeForWallet(traitSource);
+                } else {
+                    setBadgePreview({ employeeName: '— PASTE MAIN WALLET —' });
+                    setBadgePfp(null);
+                }
+            } else {
+                refreshBadgeForWallet(state.walletAddress || null);
+            }
+            updatePrintrnButton();
+        }
+
+        function setEligibilityText(text, eligible) {
+            els.walletEligibility.textContent = text;
+            const walletHint = (state.walletAddress || getAdapter()?.address || '').trim();
+            els.walletEligibility.className = eligible
+                ? 'text-[#22c55e]'
+                : (walletHint ? 'text-[#EF4444]' : 'text-white/40');
+        }
+
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/stats');
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'stats failed');
+                if (data.gateUsdThreshold != null) {
+                    state.gateThresholdUsd = data.gateUsdThreshold;
+                    if (els.gateThreshold) els.gateThreshold.textContent = '$' + data.gateUsdThreshold;
+                }
+                if (data.burnUsdAmount != null) {
+                    state.burnUsd = data.burnUsdAmount;
+                    if (els.burnUsd) els.burnUsd.textContent = '$' + data.burnUsdAmount;
+                }
+                if (data.badgesPrinted != null && els.badgesPrinted) {
+                    els.badgesPrinted.textContent = String(data.badgesPrinted);
+                }
+            } catch (err) {
+                console.error('[printrn] stats error', err);
+            }
+        }
+
+        function getAdapter() {
+            return window.printrn?.wallet?.current?.() ?? null;
+        }
+
+        async function openWalletPicker() {
+            if (!window.printrn?.wallet) {
+                setEligibilityText('Wallet module not ready, retrying…', false);
+                return;
+            }
+            window.printrn.wallet.openPicker();
+        }
+
+        // ── Live PRINTRN Badge (client-side, composable) ──────
+        function makeBarcodeBars(seedStr, count) {
+            let seed = 0;
+            for (const ch of seedStr) seed = (seed * 31 + ch.charCodeAt(0)) % 233280;
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                seed = (seed * 9301 + 49297) % 233280;
+                const r = seed / 233280;
+                const w = 1 + Math.round(r * 3);
+                const h = 50 + Math.round(r * 50);
+                html += `<span style="width:${w}px;height:${h}%"></span>`;
+            }
+            return html;
+        }
+        function renderBadgeBarcodes(seed) {
+            if (els.badgeBarcodeTop) els.badgeBarcodeTop.innerHTML = makeBarcodeBars(seed, 60);
+            if (els.badgeBarcodeBottom) els.badgeBarcodeBottom.innerHTML = makeBarcodeBars(seed + '|btm', 26);
+        }
+
+        function setSlotValue(slotEl, value) {
+            if (!slotEl) return;
+            const wrap = slotEl.closest('.field__slot') || slotEl.closest('.ftr__title-slot');
+            slotEl.textContent = value || '';
+            if (wrap) {
+                wrap.classList.toggle('is-empty', !value);
+                wrap.classList.toggle('is-filled', !!value);
+            }
+        }
+
+        function setBadgePfp(src) {
+            if (!els.badgePfp) return;
+            // remove any prior img and empty-state badge contents, then rebuild
+            const fired = els.badgeFrame.classList.contains('is-fired');
+            const firedX = els.badgePfp.querySelector('.pfp__fired-x');
+            els.badgePfp.innerHTML = '';
+            if (src) {
+                els.badgePfp.classList.add('pfp--filled');
+                const img = document.createElement('img');
+                img.className = 'pfp__img';
+                img.alt = '';
+                img.src = src;
+                els.badgePfp.appendChild(img);
+            } else {
+                els.badgePfp.classList.remove('pfp--filled');
+                els.badgePfp.classList.add('badge-empty-state');
+                els.badgePfp.innerHTML =
+                    '<div class="pfp__corner">{pfp}</div>' +
+                    '<div class="pfp__icon"></div>' +
+                    '<div class="pfp__label">SYSTEM<br>PRINTRN IMAGE</div>';
+            }
+            // Re-attach the fired-X overlay layer (positioned absolutely)
+            if (firedX) els.badgePfp.appendChild(firedX);
+            else if (fired) {
+                const div = document.createElement('div');
+                div.className = 'pfp__fired-x';
+                div.setAttribute('aria-hidden', 'true');
+                div.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+
+                    '<line x1="6" y1="6" x2="94" y2="94" stroke="#b91c1c" stroke-width="10" stroke-linecap="round"/>'+
+                    '<line x1="94" y1="6" x2="6" y2="94" stroke="#b91c1c" stroke-width="10" stroke-linecap="round"/>'+
+                    '<line x1="6" y1="6" x2="94" y2="94" stroke="#fee2e2" stroke-width="3" stroke-linecap="round"/>'+
+                    '<line x1="94" y1="6" x2="6" y2="94" stroke="#fee2e2" stroke-width="3" stroke-linecap="round"/>'+
+                    '</svg>';
+                els.badgePfp.appendChild(div);
+            }
+        }
+
+        function formatDepartmentScoreLabel(score) {
+            const s = String(score ?? '').trim().toUpperCase();
+            switch (s) {
+                case 'HOLDER':
+                    return 'Barely Functional';
+                case 'MIXED':
+                    return 'Kinda productive';
+                case 'STAKED':
+                    return 'Efficient';
+                case 'FIRED':
+                    return 'FIRED';
+                case 'UNVERIFIED':
+                    return 'Unverified';
+                default:
+                    return score && String(score).trim() ? String(score).trim() : 'Unverified';
+            }
+        }
+
+        function setBadgeLoading(show, text = 'GOING TO GET TONER') {
+            if (!els.badgeLoading) return;
+            if (els.badgeLoadingText) els.badgeLoadingText.textContent = text;
+            els.badgeLoading.classList.toggle('hidden', !show);
+            els.badgeFrame?.classList.toggle('is-loading', !!show);
+        }
+
+        function setBadgeClearance(level) {
+            const lvl = Math.max(0, Math.min(5, Number(level) || 0));
+            els.badgeClearance?.querySelectorAll('.clearance__pip').forEach((pip) => {
+                const n = Number(pip.dataset.pip);
+                pip.classList.toggle('is-on', n <= lvl);
+            });
+        }
+
+        function setBadgePreview(traits = {}) {
+            const fired = !!traits.fired;
+            els.badgeFrame.classList.toggle('is-fired', fired);
+
+            // Live employee name: user's typed input always wins over server-derived names.
+            const typed = (els.employeeName?.value || '').trim();
+            const name = typed || (traits.employeeName ?? '').toString();
+            setSlotValue(els.badgeName, name);
+
+            const mintN = Number(traits.mintNumber);
+            const nextN = Number(traits.nextMintNumber);
+            let tokenId = '';
+            if (Number.isFinite(mintN)) {
+                tokenId = `#${mintN}`;
+            } else if (
+                state.walletHasMintedBadge &&
+                (state.traitMintedAssetId || '').trim() &&
+                Number.isFinite(nextN)
+            ) {
+                tokenId = '—';
+            } else if (Number.isFinite(nextN)) {
+                tokenId = `#${nextN}`;
+            } else if (traits.tokenId) {
+                tokenId = String(traits.tokenId).slice(0, 10).toUpperCase();
+            }
+            setSlotValue(els.badgeTokenId, tokenId);
+
+            const deptRaw = traits.departmentScore;
+            const dept = deptRaw
+                ? formatDepartmentScoreLabel(deptRaw).toUpperCase()
+                : '';
+            setSlotValue(els.badgeDepartment, dept);
+
+            setBadgeClearance(traits.clearanceLevel);
+
+            const statusName = traits.burnStatus
+                ? String(traits.burnStatus).toUpperCase()
+                : 'UNVERIFIED';
+            const statusPct = Number.isFinite(traits.burnStatusPercent)
+                ? Number(traits.burnStatusPercent).toFixed(3)
+                : '0.000';
+            const statusColor = traits.burnStatusColor || '#d9cdf2';
+            if (els.badgeStatusName) els.badgeStatusName.textContent = statusName;
+            if (els.badgeStatusSub) els.badgeStatusSub.textContent = `${statusPct}% OF SUPPLY BURNED`;
+            if (els.badgeStatus) els.badgeStatus.style.background = statusColor;
+
+            const title = traits.title ? String(traits.title).toUpperCase() : '';
+            setSlotValue(els.badgeTitle, title);
+
+            const seed = traits.mintId || traits.wallet || name || 'printrn-preview';
+            renderBadgeBarcodes(seed);
+        }
+
+        /** First network step after connect: does this wallet hold the PRINTRN badge (DB + Helius, no holdings crawl). */
+        async function fetchBadgeOwnershipFirst(wallet) {
+            if (!wallet) {
+                state.walletHasMintedBadge = false;
+                state.traitMintedAssetId = null;
+                state.officeResyncTarget = null;
+                updatePrintrnButton();
+                return;
+            }
+            if (els.printrnStatus && !state.printrnInFlight) {
+                els.printrnStatus.textContent = 'CHECKING BADGE…';
+            }
+            try {
+                const res = await fetch(
+                    '/api/badge/ownership?wallet=' + encodeURIComponent(wallet),
+                    { cache: 'no-store' },
+                );
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'ownership failed');
+                const aid =
+                    typeof data.mintedAssetId === 'string' ? data.mintedAssetId.trim() : '';
+                state.traitMintedAssetId = aid || null;
+                state.walletHasMintedBadge = Boolean(data.hasBadge);
+                if (state.walletHasMintedBadge && aid) {
+                    state.officeResyncTarget = {
+                        assetId: aid,
+                        stale: false,
+                        chainOnly: Boolean(data.chainOnly),
+                    };
+                } else {
+                    state.officeResyncTarget = null;
+                }
+                updatePrintrnButton();
+            } catch (err) {
+                console.warn('[printrn] badge ownership check failed', err);
+            }
+        }
+
+        async function refreshBadgeForWallet(wallet) {
+            setBadgeLoading(true, wallet ? 'GOING TO GET TONER' : 'CLOCKING IN');
+            try {
+                if (!wallet) {
+                    state.traitMintedAssetId = null;
+                    setBadgePreview({});
+                    return;
+                }
+                const url = `/api/badge/traits?wallet=${encodeURIComponent(wallet)}`;
+                const res = await fetch(url, { cache: 'no-store' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'traits failed');
+                const mid =
+                    typeof data.mintedAssetId === 'string' ? data.mintedAssetId.trim() : '';
+                state.traitMintedAssetId = mid || null;
+                const nextFromRoot =
+                    data.nextMintNumber != null ? Number(data.nextMintNumber) : NaN;
+                const nextFromTraits =
+                    data.traits && data.traits.nextMintNumber != null
+                        ? Number(data.traits.nextMintNumber)
+                        : NaN;
+                const nextMintNumber = Number.isFinite(nextFromRoot)
+                    ? nextFromRoot
+                    : Number.isFinite(nextFromTraits)
+                      ? nextFromTraits
+                      : undefined;
+                setBadgePreview({
+                    ...data.traits,
+                    ...(nextMintNumber != null ? { nextMintNumber } : {}),
+                    wallet: data.wallet || wallet || '',
+                });
+            } catch (err) {
+                console.warn('[printrn] traits fetch failed', err);
+                state.traitMintedAssetId = null;
+                setBadgePreview({ employeeName: wallet || '— CONNECT WALLET —' });
+            } finally {
+                setBadgeLoading(false);
+                await loadResyncStatus();
+                updatePrintrnButton();
+            }
+        }
+
+        // Empty badge before wallet attaches — must not run at end of script or it can race
+        // async traits fetch and clear a correct preview / edition #.
+        setBadgePreview({});
+
+        async function onWalletConnected(adapter) {
+            state.walletProvider = adapter;
+            state.walletAddress = adapter.address;
+            els.walletLabel.textContent = state.walletAddress;
+            if (!els.employeeName.value.trim()) {
+                els.employeeName.value = state.burnerMode && getBadgeWalletForRequest()
+                    ? getBadgeWalletForRequest()
+                    : state.walletAddress;
+                setSlotValue(els.badgeName, els.employeeName.value);
+            }
+            els.connectButton.textContent = 'Refresh balance';
+            els.connectButton.classList.remove('hidden');
+            const badgeWallet = getBadgeWalletForRequest() || adapter.address;
+            await fetchBadgeOwnershipFirst(badgeWallet);
+            try {
+                await runUnsignedGateCheck();
+            } catch (err) {
+                console.error('[printrn] balance refresh error', err);
+                setEligibilityText(err.message || 'Balance refresh failed. Try again.', false);
+            }
+            await refreshBadgeForWallet(badgeWallet);
+            window.__printrnVaultWalletResolver = () => getBadgeWalletForRequest() || '';
+            window.printrn?.syncVaultNav?.();
+        }
+
+        function onWalletDisconnected() {
+            stopMintChainRecoveryPoll();
+            delete window.__printrnVaultWalletResolver;
+            state.walletProvider = null;
+            state.walletAddress = '';
+            state.auth = null;
+            state.eligible = false;
+            state.walletHasMintedBadge = false;
+            state.officeResyncTarget = null;
+            state.traitMintedAssetId = null;
+            els.walletLabel.textContent = 'Not connected';
+            els.connectButton.classList.add('hidden');
+            if (els.mintAttachRow) els.mintAttachRow.classList.add('hidden');
+            if (els.mintAttachSignature) els.mintAttachSignature.value = '';
+            if (els.mintAttachStatus) els.mintAttachStatus.textContent = '';
+            setEligibilityText('Connect a wallet (top right) to enter the office.', false);
+            updatePrintrnButton();
+            refreshBadgeForWallet(null);
+            window.printrn?.syncVaultNav?.();
+        }
+
+        // True if state.auth exists, is for the currently connected wallet, and
+        // is still inside its server-issued expiry window.
+        function authIsFresh() {
+            if (!state.auth || !state.walletAddress) return false;
+            if (state.auth.wallet !== state.walletAddress) return false;
+            const exp = Number(state.auth.expiresAt);
+            return Number.isFinite(exp) ? Date.now() < exp - 5000 : true;
+        }
+
+        function applyGateResult(gate, fallbackWallet) {
+            state.eligible = gate.eligible;
+            state.gateThresholdUsd = gate.thresholdUsd;
+            state.gate = gate;
+            const total = gate.walletPrintrn + gate.stakedPrintrn;
+            const totalUsd = total * gate.priceUsd;
+            const sourceWallet = gate.badgeWallet || fallbackWallet;
+            const sourceTag = state.burnerMode
+                ? `Main ${sourceWallet.slice(0, 4)}…${sourceWallet.slice(-4)}: `
+                : '';
+            const label = `${sourceTag}Hold ${formatNumber(gate.walletPrintrn, { decimals: 2 })} + staked ${formatNumber(gate.stakedPrintrn, { decimals: 2 })} = ${formatUsd(totalUsd)}`;
+            if (gate.eligible) {
+                setEligibilityText(`${label}  ✓ eligible (need ${formatUsd(gate.thresholdUsd)})`, true);
+            } else {
+                setEligibilityText(`${label}  ✗ need ${formatUsd(gate.thresholdUsd)} to enter the office`, false);
+            }
+            updatePrintrnButton();
+            maybeAutoHatIfReady();
+            loadResyncStatus().catch(() => {});
+        }
+
+        // GET /api/gate-status is a read-only Helius-backed holdings check.
+        // No wallet signature, no auth nonce, just balance/stake lookup.
+        async function runUnsignedGateCheck() {
+            syncOfficeWalletFromAdapterIfPossible();
+            const badgeWallet = resolveHoldingsWallet();
+            if (state.burnerMode) {
+                if (!badgeWallet) {
+                    state.eligible = false;
+                    setEligibilityText('Burner mode: paste your main wallet address, then refresh balance.', false);
+                    updatePrintrnButton();
+                    return false;
+                }
+                if (!validBase58Address(badgeWallet)) {
+                    state.eligible = false;
+                    setEligibilityText('Paste a valid main wallet address for burner mode.', false);
+                    updatePrintrnButton();
+                    return false;
+                }
+            } else if (!badgeWallet) {
+                state.eligible = false;
+                setEligibilityText('Connect a wallet (top right) to check your $PRINTRN balance.', false);
+                updatePrintrnButton();
+                return false;
+            }
+            try {
+                const gateRes = await fetch('/api/gate-status?wallet=' + encodeURIComponent(badgeWallet), { cache: 'no-store' });
+                const gate = await gateRes.json();
+                if (!gateRes.ok) throw new Error(gate.error || 'balance refresh failed');
+                applyGateResult(gate, badgeWallet);
+            } catch (err) {
+                setEligibilityText(err.message || 'balance refresh failed', false);
+                state.eligible = false;
+            }
+            if (!state.eligible) updatePrintrnButton();
+            return state.eligible;
+        }
+
+        // POST /api/gate-check verifies the connected signer and then reads the
+        // current badge wallet. This is for protected actions, not refresh.
+        async function runGateCheck() {
+            if (!authIsFresh()) return false;
+            syncOfficeWalletFromAdapterIfPossible();
+            const badgeWallet = getBadgeWalletForRequest();
+            if (state.burnerMode && !validBase58Address(badgeWallet)) {
+                state.eligible = false;
+                setEligibilityText('Paste a valid main wallet address for burner mode.', false);
+                updatePrintrnButton();
+                return false;
+            }
+            try {
+                const gateRes = await fetch('/api/gate-check', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ...state.auth, badgeWallet }),
+                });
+                const gate = await gateRes.json();
+                if (!gateRes.ok) throw new Error(gate.error || 'gate-check failed');
+
+                applyGateResult(gate, badgeWallet);
+            } catch (err) {
+                setEligibilityText(humanizeApiError(err.message) || 'gate-check failed', false);
+                state.eligible = false;
+            }
+            if (!state.eligible) updatePrintrnButton();
+            return state.eligible;
+        }
+
+        async function ensureAuth() {
+            const adapter = getAdapter();
+            if (!adapter || !adapter.address) return false;
+            state.walletAddress = adapter.address;
+            if (!authIsFresh()) {
+                setEligibilityText('Sign the verification message in your wallet…', false);
+                const nonceRes = await fetch('/api/auth/nonce', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ wallet: state.walletAddress }),
+                });
+                const nonceData = await nonceRes.json();
+                if (!nonceRes.ok) throw new Error(nonceData.error || 'nonce failed');
+
+                const messageBytes = new TextEncoder().encode(nonceData.message);
+                const signResult = await adapter.signMessage(messageBytes);
+                const signature = signResult.signature ?? signResult;
+                const signatureBase58 = bs58Encode(signature);
+
+                state.auth = {
+                    wallet: state.walletAddress,
+                    nonce: nonceData.nonce,
+                    expiresAt: nonceData.expiresAt,
+                    signature: signatureBase58,
+                };
+            }
+            return true;
+        }
+
+        async function runAuthAndGate() {
+            const adapter = getAdapter();
+            if (!adapter || !adapter.address) return;
+            state.walletAddress = adapter.address;
+            const badgeWallet = getBadgeWalletForRequest();
+            if (state.burnerMode && !validBase58Address(badgeWallet)) {
+                state.eligible = false;
+                setEligibilityText('Paste a valid main wallet address for burner mode.', false);
+                updatePrintrnButton();
+                return;
+            }
+
+            const authed = await ensureAuth();
+            if (!authed) return;
+
+            await runGateCheck();
+        }
+
+        // Debounced gate re-check used by inputs that change WHICH wallet the
+        // gate decision should read against (burner mode badge wallet field).
+        let _gateRecheckTimer = null;
+        function scheduleGateRecheck() {
+            if (_gateRecheckTimer) clearTimeout(_gateRecheckTimer);
+            _gateRecheckTimer = setTimeout(() => {
+                _gateRecheckTimer = null;
+                if (authIsFresh()) {
+                    runUnsignedGateCheck().catch((err) => {
+                        setEligibilityText(err.message || 'balance refresh failed', false);
+                    });
+                } else {
+                    runUnsignedGateCheck().catch((err) => {
+                        setEligibilityText(err.message || 'balance refresh failed', false);
+                    });
+                }
+            }, 400);
+        }
+
+        function humanizeApiError(message) {
+            const m = (message || '').toString();
+            if (/invalid wallet signature/i.test(m)) {
+                return 'Session out of sync with the server — connect the wallet again and sign the PRINTRN message.';
+            }
+            return m;
+        }
+
+        function syncMintBadgeUi() {
+            if (els.printrnButton) els.printrnButton.classList.remove('hidden');
+        }
+
+        /** If user is eligible and picked a PFP, run Gemini hat once (no mint). */
+        function maybeAutoHatIfReady() {
+            if (state.walletHasMintedBadge) return;
+            if (!state.selectedFile || state.mintSucceeded || state.printrnInFlight) return;
+            if (state.mintId) return;
+            const burnerReady = !state.burnerMode || validBase58Address(getBadgeWalletForRequest());
+            if (!state.eligible || !burnerReady) return;
+            runPrintrnHatOnly().catch((err) => {
+                els.printrnStatus.textContent = humanizeApiError(err.message) || 'PRINTRN failed';
+            });
+        }
+
+        function updatePrintrnButton() {
+            const burnerReady = !state.burnerMode || validBase58Address(getBadgeWalletForRequest());
+            const ready = state.selectedFile && state.eligible && burnerReady;
+            const mintDone = state.mintSucceeded;
+            const retryMint = state.mintFinalizeFailed && state.mintId && !mintDone;
+            const stagedForMint = state.mintId && !mintDone && !retryMint;
+            const searching = state.mintRecoverySearching && retryMint;
+
+            if (state.walletHasMintedBadge) {
+                const t = state.officeResyncTarget;
+                if (els.printrnButton) els.printrnButton.classList.remove('hidden');
+                if (!t) {
+                    if (els.printrnButton) {
+                        els.printrnButton.textContent = '…';
+                        els.printrnButton.disabled = true;
+                    }
+                    if (!state.printrnInFlight) els.printrnStatus.textContent = 'LOADING BADGE STATUS…';
+                    syncMintBadgeUi();
+                    return;
+                }
+                if (els.printrnButton) {
+                    els.printrnButton.textContent = 'UPDATE';
+                    els.printrnButton.disabled = !(state.eligible && burnerReady) || state.printrnInFlight;
+                }
+                if (!state.printrnInFlight) {
+                    if (t.chainOnly) {
+                        els.printrnStatus.textContent =
+                            'BADGE IS ON-CHAIN — ADD A PFP IF NEEDED, THEN UPDATE (OFFICE ROW LINKS AUTOMATICALLY)';
+                    } else {
+                        els.printrnStatus.textContent = t.stale
+                            ? 'TRAITS CHANGED — TAP UPDATE'
+                            : 'OPTIONAL NEW PFP ABOVE, THEN UPDATE';
+                    }
+                }
+                syncMintBadgeUi();
+                return;
+            }
+
+            if (els.printrnButton) {
+                if (searching) els.printrnButton.textContent = 'LOOKING FOR BADGE…';
+                else els.printrnButton.textContent = retryMint ? 'RETRY MINT' : (stagedForMint ? 'MINT BADGE' : 'PRINTRN IT');
+                els.printrnButton.disabled = searching || ((!ready && !stagedForMint) || state.printrnInFlight || mintDone);
+            }
+            // Don't overwrite transient states the generator owns.
+            if (state.printrnInFlight) {
+                syncMintBadgeUi();
+                return;
+            }
+            if (mintDone && state.selectedFile) {
+                els.printrnStatus.textContent = 'BADGE MINTED — BUTTON SWITCHES TO UPDATE WHEN READY';
+            } else if (retryMint) {
+                if (!state.mintRecoverySearching && !els.printrnStatus.textContent) {
+                    els.printrnStatus.textContent = 'MINT FAILED · TAP RETRY MINT';
+                }
+            } else if (stagedForMint) {
+                els.printrnStatus.textContent = 'HAT READY · TAP MINT BADGE TO MINT ON SOLANA';
+            } else if (state.burnerMode && !burnerReady) {
+                els.printrnStatus.textContent = 'PASTE MAIN WALLET';
+            } else if (!state.eligible && state.walletAddress) {
+                els.printrnStatus.textContent = 'HOLDERS GET THE AI HAT — MEET THE GATE TO PRINTRN + MINT';
+            } else if (!state.walletAddress) {
+                els.printrnStatus.textContent = 'CONNECT WALLET TO PRINTRN';
+            } else if (state.selectedFile) {
+                els.printrnStatus.textContent = 'ELIGIBLE — ADDING HAT AUTOMATICALLY…';
+            } else {
+                els.printrnStatus.textContent = '';
+            }
+            syncMintBadgeUi();
+        }
+
+        const PRINTRN_API_TIMEOUT_MS = 180000;
+
+        function absorbMintConflictResponse(res, body) {
+            if (res.status !== 409 || !body || typeof body !== 'object') return;
+            const code = body.error;
+            if (code === 'BADGE_ALREADY_MINTED' || code === 'MINT_SESSION_ALREADY_COMPLETE') {
+                state.walletHasMintedBadge = true;
+                state.mintFinalizeFailed = false;
+                stopMintChainRecoveryPoll();
+                loadResyncStatus().catch(() => {});
+            }
+        }
+
+        /** Gemini hat only (/api/printrn). Does not mint. */
+        async function runPrintrnHatOnly() {
+            if (state.printrnInFlight) return false;
+            if (!state.selectedFile) return false;
+            const burnerReady = !state.burnerMode || validBase58Address(getBadgeWalletForRequest());
+            if (!state.eligible || !burnerReady) return false;
+            if (state.walletHasMintedBadge) {
+                els.printrnStatus.textContent = 'THIS WALLET ALREADY HAS A BADGE — PURPLE BUTTON IS UPDATE';
+                return false;
+            }
+
+            state.printrnInFlight = true;
+            els.printrnButton.disabled = true;
+            els.printrnStatus.textContent = 'PRINTRN IS WORKING…';
+            setBadgeLoading(true, 'PRINTING HAT');
+            try {
+                const hatResponse = await fetch('images/printrn-hat-reference.png', { cache: 'no-store' });
+                if (!hatResponse.ok) throw new Error('Could not load PRINTRN hat reference');
+                const hatBlob = await hatResponse.blob();
+
+                const formData = new FormData();
+                formData.append('image', state.selectedFile, state.selectedFile.name || 'upload.png');
+                formData.append('hat', hatBlob, 'printrn-hat-reference.png');
+                formData.append('employeeName', new Blob([els.employeeName.value.trim()], { type: 'text/plain' }), 'employeeName.txt');
+                formData.append('badgeWallet', new Blob([getBadgeWalletForRequest()], { type: 'text/plain' }), 'badgeWallet.txt');
+                formData.append('payerWallet', new Blob([state.walletAddress || getBadgeWalletForRequest()], { type: 'text/plain' }), 'payerWallet.txt');
+
+                const ac = new AbortController();
+                const to = setTimeout(() => ac.abort(), PRINTRN_API_TIMEOUT_MS);
+                let res;
+                try {
+                    res = await fetch('/api/printrn', { method: 'POST', body: formData, signal: ac.signal });
+                } finally {
+                    clearTimeout(to);
+                }
+                const payload = await res.json();
+                if (!res.ok) {
+                    absorbMintConflictResponse(res, payload);
+                    throw new Error(payload.message || payload.error || 'PRINTRN request failed');
+                }
+
+                state.mintId = payload.mintId;
+                state.lastBadgeImage = payload.image;
+
+                setBadgePfp(payload.printrnImage || payload.image);
+                if (payload.badgeTraits) {
+                    setBadgePreview({
+                        ...payload.badgeTraits,
+                        mintId: payload.mintId,
+                        wallet: state.walletAddress,
+                    });
+                }
+
+                setBadgeLoading(false);
+                return true;
+            } catch (err) {
+                const msg = err && err.name === 'AbortError'
+                    ? 'Timed out waiting for hat (API / Gemini). Try again or check server logs.'
+                    : (humanizeApiError(err.message) || 'PRINTRN failed');
+                els.printrnStatus.textContent = msg;
+                return false;
+            } finally {
+                state.printrnInFlight = false;
+                setBadgeLoading(false);
+                updatePrintrnButton();
+            }
+        }
+
+        /** Returns true if mint finalized on-chain. */
+        async function runMintFinalize() {
+            if (!state.mintId) return false;
+            stopMintChainRecoveryPoll();
+            els.mintStatus.textContent = '';
+            els.printrnStatus.textContent = 'CHECK WALLET…';
+            setBadgeLoading(true, 'MINTING BADGE');
+            try {
+                const authed = await ensureAuth();
+                if (!authed || !authIsFresh()) throw new Error('Wallet authorization required');
+                els.printrnStatus.textContent = 'MINTING ON SOLANA…';
+                els.mintStatus.textContent = 'MINTING…';
+                const finalRes = await fetch('/api/mint/finalize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mintId: state.mintId, ...state.auth }),
+                });
+                let fin = await finalRes.json();
+                if (!finalRes.ok) {
+                    absorbMintConflictResponse(finalRes, fin);
+                    throw new Error(fin.message || fin.error || 'finalize failed');
+                }
+
+                if (fin.mintFeePayer === 'user' && fin.serializedMintTx) {
+                    els.printrnStatus.textContent = 'SIGN MINT IN WALLET (YOU PAY GAS)…';
+                    const Sol = window.solanaWeb3;
+                    if (!Sol?.VersionedTransaction || !Sol.Connection) {
+                        throw new Error('Solana web3 not loaded');
+                    }
+                    const raw = Uint8Array.from(atob(fin.serializedMintTx), (c) => c.charCodeAt(0));
+                    const vtx = Sol.VersionedTransaction.deserialize(raw);
+                    const adapter = getAdapter();
+                    if (!adapter?.signTransaction) throw new Error('Wallet cannot sign transactions');
+                    const chain = fin.walletStandardChain || 'solana:mainnet';
+                    // Phantom signs first; the server co-signs with mint authority and submits.
+                    const signed = await adapter.signTransaction(vtx, { chain });
+                    const signedMintTx = btoa(String.fromCharCode(...signed.serialize()));
+                    const confirmRes = await fetch('/api/mint/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            mintId: state.mintId,
+                            signedMintTx,
+                            ...state.auth,
+                        }),
+                    });
+                    fin = await confirmRes.json();
+                    if (!confirmRes.ok) {
+                        absorbMintConflictResponse(confirmRes, fin);
+                        throw new Error(fin.message || fin.error || 'mint confirm failed');
+                    }
+                }
+
+                const cluster = fin.nftNetwork === 'mainnet-beta' ? '' : '?cluster=devnet';
+                els.mintResult.innerHTML = [
+                    `<div class="text-[10px] uppercase tracking-widest text-white/40 mb-1">Badge asset</div><a class="text-[#4F46E5]" target="_blank" href="https://solscan.io/token/${fin.assetId}${cluster}">${fin.assetId}</a>`,
+                    `<div class="text-[10px] uppercase tracking-widest text-white/40 mt-3 mb-1">Badge mint tx</div><a class="text-[#4F46E5]" target="_blank" href="https://solscan.io/tx/${fin.mintSignature}${cluster}">${fin.mintSignature}</a>`,
+                ].join('');
+                els.mintResult.classList.remove('hidden');
+                els.mintStatus.textContent = 'MINTED — PURPLE BUTTON IS UPDATE';
+                els.printrnStatus.textContent = 'BADGE MINTED';
+                state.mintSucceeded = true;
+                state.mintFinalizeFailed = false;
+                if (fin.badgeTraits) {
+                    setBadgePreview({
+                        ...fin.badgeTraits,
+                        ...(typeof fin.mintNumber === 'number'
+                            ? { mintNumber: fin.mintNumber }
+                            : {}),
+                        mintId: state.mintId,
+                        wallet: state.walletAddress,
+                    });
+                }
+                loadStats();
+                loadResyncStatus();
+                return true;
+            } catch (err) {
+                state.mintFinalizeFailed = true;
+                els.mintStatus.textContent = humanizeApiError(err.message) || 'mint failed';
+                els.printrnStatus.textContent = 'MINT FAILED · TAP RETRY MINT';
+                startMintChainRecoveryPoll();
+                return false;
+            } finally {
+                setBadgeLoading(false);
+                updatePrintrnButton();
+            }
+        }
+
+        // Hat + mint in one shot (e.g. auto-hat failed, or user skipped straight to button).
+        async function runPrintrnGeneration() {
+            if (state.printrnInFlight) return;
+            if (!state.selectedFile) return;
+            if (state.walletHasMintedBadge) return;
+            const burnerReady = !state.burnerMode || validBase58Address(getBadgeWalletForRequest());
+            if (!state.eligible || !burnerReady) return;
+
+            state.mintFinalizeFailed = false;
+            els.mintResult.classList.add('hidden');
+            els.mintStatus.textContent = '';
+            state.mintId = null;
+            state.mintSucceeded = false;
+
+            const ok = await runPrintrnHatOnly();
+            if (!ok || !state.mintId) return;
+            await runMintFinalize();
+        }
+
+        els.printrnButton.addEventListener('click', () => {
+            if (!els.printrnButton) return;
+            if (state.mintRecoverySearching) return;
+            const t = state.officeResyncTarget;
+            if (state.walletHasMintedBadge && t && t.assetId) {
+                if (state.printrnInFlight) return;
+                state.printrnInFlight = true;
+                els.printrnButton.disabled = true;
+                runResyncFor(t.assetId, null, els.printrnStatus)
+                    .finally(() => {
+                        state.printrnInFlight = false;
+                        updatePrintrnButton();
+                    });
+                return;
+            }
+            const retryMint = state.mintFinalizeFailed && state.mintId && !state.mintSucceeded;
+            if (retryMint) {
+                if (state.printrnInFlight) return;
+                state.printrnInFlight = true;
+                els.printrnButton.disabled = true;
+                runMintFinalize()
+                    .finally(() => {
+                        state.printrnInFlight = false;
+                        updatePrintrnButton();
+                    });
+                return;
+            }
+            const stagedMint = state.mintId && !state.mintSucceeded && !state.mintFinalizeFailed;
+            if (stagedMint) {
+                if (state.printrnInFlight) return;
+                state.printrnInFlight = true;
+                els.printrnButton.disabled = true;
+                runMintFinalize()
+                    .finally(() => {
+                        state.printrnInFlight = false;
+                        updatePrintrnButton();
+                    });
+                return;
+            }
+            runPrintrnGeneration().catch((err) => {
+                els.printrnStatus.textContent = humanizeApiError(err.message) || 'PRINTRN failed';
+            });
+        });
+
+        els.employeeName.addEventListener('input', () => {
+            const typed = els.employeeName.value.trim();
+            // Track whether the user has hand-edited the name so we don't
+            // stomp it when the badge wallet auto-fills.
+            state.employeeNameEdited = typed.length > 0;
+            const fallback = state.walletAddress
+                ? `${state.walletAddress.slice(0, 4)}…${state.walletAddress.slice(-4)}`
+                : '';
+            setSlotValue(els.badgeName, typed || fallback);
+        });
+
+        els.burnerModeToggle.addEventListener('click', async () => {
+            setBurnerMode(!state.burnerMode);
+            if (state.walletAddress) {
+                try { await runUnsignedGateCheck(); }
+                catch (err) { setEligibilityText(err.message || 'Balance refresh failed.', false); }
+            }
+            loadResyncStatus();
+            window.printrn?.syncVaultNav?.();
+        });
+
+        els.badgeWallet.addEventListener('input', () => {
+            updatePrintrnButton();
+            if (!state.burnerMode) return;
+            const wallet = getBadgeWalletForRequest();
+            if (validBase58Address(wallet)) {
+                refreshBadgeForWallet(wallet);
+                // Mirror the pasted main wallet into the editable employee
+                // name unless the user typed their own.
+                if (!state.employeeNameEdited) {
+                    els.employeeName.value = wallet;
+                    setSlotValue(els.badgeName, wallet);
+                }
+                // Re-run eligibility against the just-pasted main wallet.
+                // Debounced so we don't hammer the API per keystroke.
+                scheduleGateRecheck();
+            } else {
+                setBadgePreview({ employeeName: wallet || '— PASTE MAIN WALLET —' });
+                setBadgePfp(null);
+            }
+        });
+
+        els.badgeWallet.addEventListener('change', async () => {
+            if (!state.walletAddress || !state.burnerMode) return;
+            // On blur: refresh badge link status and run a final unsigned balance
+            // lookup against whatever main wallet is currently in the field.
+            try { await runUnsignedGateCheck(); }
+            catch (err) { setEligibilityText(err.message || 'Balance refresh failed.', false); }
+            loadResyncStatus();
+            window.printrn?.syncVaultNav?.();
+        });
+
+        els.upload.addEventListener('change', () => {
+            if (state.previewObjectUrl) {
+                URL.revokeObjectURL(state.previewObjectUrl);
+                state.previewObjectUrl = null;
+            }
+            state.selectedFile = els.upload.files?.[0] || null;
+            // A new file means any previous generation/mint context is stale.
+            stopMintChainRecoveryPoll();
+            state.mintId = null;
+            state.mintSucceeded = false;
+            state.mintFinalizeFailed = false;
+            if (els.printrnButton) els.printrnButton.textContent = 'PRINTRN IT';
+            els.mintResult.classList.add('hidden');
+            els.mintStatus.textContent = '';
+            if (state.selectedFile) {
+                const name = state.selectedFile.name || 'image';
+                els.imageFilename.textContent = name.length > 28 ? name.slice(0, 25) + '…' : name;
+            } else {
+                els.imageFilename.textContent = 'Choose PFP';
+            }
+
+            const burnerReady = !state.burnerMode || validBase58Address(getBadgeWalletForRequest());
+            if (state.selectedFile && state.eligible && burnerReady) {
+                if (typeof setBadgePfp === 'function') setBadgePfp(null);
+                els.printrnStatus.textContent = 'ADDING HAT…';
+                maybeAutoHatIfReady();
+            } else if (state.selectedFile) {
+                state.previewObjectUrl = URL.createObjectURL(state.selectedFile);
+                if (typeof setBadgePfp === 'function') setBadgePfp(state.previewObjectUrl);
+                if (state.burnerMode && !burnerReady) {
+                    els.printrnStatus.textContent = 'PASTE MAIN WALLET — HOLDERS GET THE AI HAT + MINT WHEN ELIGIBLE';
+                } else if (state.walletAddress || getBadgeWalletForRequest()) {
+                    els.printrnStatus.textContent = 'HOLDERS GET THE AI HAT — MEET THE GATE TO PRINTRN + MINT';
+                } else {
+                    els.printrnStatus.textContent = 'CONNECT WALLET — HOLDERS GET THE AI HAT + MINT';
+                }
+            } else if (typeof setBadgePfp === 'function') {
+                setBadgePfp(null);
+            }
+            updatePrintrnButton();
+        });
+
+        els.connectButton.addEventListener('click', async () => {
+            // Read-only: never request a signature. Resolve wallet from state or live adapter.
+            syncOfficeWalletFromAdapterIfPossible();
+            if (!resolveHoldingsWallet()) {
+                openWalletPicker();
+                return;
+            }
+            try {
+                await runUnsignedGateCheck();
+            } catch (err) {
+                setEligibilityText(err.message || 'Balance refresh failed.', false);
+            }
+        });
+
+        // Wire the shared wallet module to the page's flow. The module
+        // boots from js/wallet.js (loaded as a module above) and exposes
+        // window.printrn.wallet. Both the nav button and the in-page
+        // connect button use the same picker / adapter.
+        (function waitForWalletModule() {
+            if (!window.printrn?.wallet) return setTimeout(waitForWalletModule, 50);
+            const w = window.printrn.wallet;
+            w.attach(document.getElementById('nav-connect-wallet'));
+            const mobileConnect = document.getElementById('mobile-connect-wallet');
+            if (mobileConnect) w.attach(mobileConnect);
+            window.__printrnVaultWalletResolver = () => getBadgeWalletForRequest() || '';
+            window.printrn?.syncVaultNav?.();
+            w.onChange((evt) => {
+                if (evt.kind === 'connect') onWalletConnected(evt.adapter);
+                else if (evt.kind === 'disconnect') onWalletDisconnected();
+            });
+            // If a wallet was already silently restored before this listener
+            // attached, pick it up now.
+            const cur = w.current();
+            if (cur && cur.address && !state.walletAddress) {
+                onWalletConnected(cur);
+                return;
+            }
+            // Otherwise decide between the quiet "restoring session" hint
+            // (returning user, silent reconnect in flight) and the explicit
+            // call-to-action (first-time visitor).
+            if (w.hasStoredSession && w.hasStoredSession()) {
+                setEligibilityText('Restoring previous session…', false);
+                // If silent reconnect doesn't land within a few seconds, fall
+                // back to the call-to-action so the line is never stuck.
+                setTimeout(() => {
+                    if (!state.walletAddress) {
+                        setEligibilityText('Connect a wallet (top right) to enter the office.', false);
+                    }
+                }, 3500);
+            } else {
+                setEligibilityText('Connect a wallet (top right) to enter the office.', false);
+            }
+        })();
+
+        function syncMintAttachRowVisibility(badges) {
+            const has = Array.isArray(badges) && badges.length > 0;
+            const showMintAttach =
+                !has &&
+                state.mintFinalizeFailed &&
+                Boolean(state.mintId) &&
+                !state.mintSucceeded;
+            if (els.mintAttachRow) els.mintAttachRow.classList.toggle('hidden', !showMintAttach);
+        }
+
+        async function runMintAttachFromSignature() {
+            if (!state.mintId) {
+                if (els.mintAttachStatus) els.mintAttachStatus.textContent = 'NO ACTIVE MINT SESSION — START A NEW PRINTRN + MINT';
+                return;
+            }
+            const sig = (els.mintAttachSignature && els.mintAttachSignature.value || '').trim();
+            if (!sig) {
+                if (els.mintAttachStatus) els.mintAttachStatus.textContent = 'PASTE THE MINT TX SIGNATURE FIRST';
+                return;
+            }
+            if (els.mintAttachStatus) els.mintAttachStatus.textContent = '';
+            const authed = await ensureAuth();
+            if (!authed || !authIsFresh()) {
+                if (els.mintAttachStatus) els.mintAttachStatus.textContent = 'AUTHORIZE WALLET FIRST (TOP RIGHT)';
+                return;
+            }
+            if (els.mintAttachButton) els.mintAttachButton.disabled = true;
+            if (els.mintAttachStatus) els.mintAttachStatus.textContent = 'LINKING MINT TO OFFICE…';
+            try {
+                const confirmRes = await fetch('/api/mint/confirm', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        mintId: state.mintId,
+                        mintSignature: sig,
+                        ...state.auth,
+                    }),
+                });
+                const fin = await confirmRes.json();
+                if (!confirmRes.ok) {
+                    absorbMintConflictResponse(confirmRes, fin);
+                    throw new Error(fin.message || fin.error || 'confirm failed');
+                }
+                state.mintFinalizeFailed = false;
+                state.mintSucceeded = true;
+                stopMintChainRecoveryPoll();
+                if (els.mintAttachSignature) els.mintAttachSignature.value = '';
+                if (els.mintAttachStatus) els.mintAttachStatus.textContent = 'LINKED';
+                const cluster = fin.nftNetwork === 'mainnet-beta' ? '' : '?cluster=devnet';
+                els.mintResult.innerHTML = [
+                    `<div class="text-[10px] uppercase tracking-widest text-white/40 mb-1">Badge asset</div><a class="text-[#4F46E5]" target="_blank" href="https://solscan.io/token/${fin.assetId}${cluster}">${fin.assetId}</a>`,
+                    `<div class="text-[10px] uppercase tracking-widest text-white/40 mt-3 mb-1">Badge mint tx</div><a class="text-[#4F46E5]" target="_blank" href="https://solscan.io/tx/${fin.mintSignature}${cluster}">${fin.mintSignature}</a>`,
+                ].join('');
+                els.mintResult.classList.remove('hidden');
+                els.mintStatus.textContent = 'MINTED — PURPLE BUTTON IS UPDATE';
+                els.printrnStatus.textContent = 'BADGE MINTED';
+                if (fin.badgeTraits) {
+                    setBadgePreview({
+                        ...fin.badgeTraits,
+                        ...(typeof fin.mintNumber === 'number'
+                            ? { mintNumber: fin.mintNumber }
+                            : {}),
+                        mintId: state.mintId,
+                        wallet: state.walletAddress,
+                    });
+                }
+                loadStats();
+                await loadResyncStatus();
+                updatePrintrnButton();
+            } catch (err) {
+                if (els.mintAttachStatus) els.mintAttachStatus.textContent = humanizeApiError(err?.message) || 'link failed';
+            } finally {
+                if (els.mintAttachButton) els.mintAttachButton.disabled = false;
+            }
+        }
+
+        async function loadResyncStatus() {
+            const wallet = getBadgeWalletForRequest() || state.walletAddress;
+            if (!wallet) {
+                state.walletHasMintedBadge = false;
+                state.officeResyncTarget = null;
+                state.traitMintedAssetId = null;
+                if (els.mintAttachRow) els.mintAttachRow.classList.add('hidden');
+                updatePrintrnButton();
+                return;
+            }
+            function pickOfficeResyncTarget(bs) {
+                if (!Array.isArray(bs) || !bs.length) return null;
+                let row = bs.find((x) => x && x.assetId && !x.chainOnly);
+                if (!row) row = bs.find((x) => x && x.assetId);
+                if (!row || !row.assetId) return null;
+                return { assetId: row.assetId, stale: !!row.stale, chainOnly: !!row.chainOnly };
+            }
+            try {
+                const res = await fetch('/api/badge/resync-status?wallet=' + encodeURIComponent(wallet), { cache: 'no-store' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'status failed');
+                const badges = Array.isArray(data.badges) ? data.badges : [];
+                let target = pickOfficeResyncTarget(badges);
+                state.walletHasMintedBadge = badges.length > 0;
+                const traitAid = (state.traitMintedAssetId || '').trim();
+                if (!state.walletHasMintedBadge && traitAid) {
+                    state.walletHasMintedBadge = true;
+                    if (!target) {
+                        target = { assetId: traitAid, stale: false, chainOnly: false };
+                    }
+                }
+                state.officeResyncTarget = target;
+                if (state.walletHasMintedBadge && state.mintFinalizeFailed) {
+                    state.mintFinalizeFailed = false;
+                    stopMintChainRecoveryPoll();
+                    els.printrnStatus.textContent = 'BADGE FOUND — TAP UPDATE (PURPLE)';
+                    els.mintStatus.textContent = '';
+                }
+
+                syncMintAttachRowVisibility(badges);
+                updatePrintrnButton();
+            } catch (err) {
+                console.warn('[printrn] resync-status failed', err);
+                const traitAid = (state.traitMintedAssetId || '').trim();
+                state.walletHasMintedBadge = Boolean(traitAid);
+                state.officeResyncTarget = traitAid
+                    ? { assetId: traitAid, stale: false, chainOnly: false }
+                    : null;
+                syncMintAttachRowVisibility([]);
+                if (els.printrnStatus && !state.printrnInFlight) {
+                    els.printrnStatus.textContent =
+                        (err && err.message) || 'Could not load badge status — retry in a moment';
+                }
+                updatePrintrnButton();
+            }
+        }
+
+        async function runResyncFor(assetId, btn, statusEl) {
+            if (!assetId) return;
+            const line = statusEl || els.printrnStatus;
+            const badgeWallet = getBadgeWalletForRequest();
+            if (state.burnerMode && !validBase58Address(badgeWallet)) {
+                if (line) line.textContent = 'PASTE A VALID MAIN WALLET FOR BURNER MODE';
+                return;
+            }
+            if (btn) btn.disabled = true;
+            if (line) line.textContent = 'AUTHORIZING…';
+            const authed = await ensureAuth();
+            if (!authed || !authIsFresh()) {
+                if (line) line.textContent = 'WALLET AUTHORIZATION REQUIRED';
+                if (btn) btn.disabled = false;
+                return;
+            }
+            if (line) line.textContent = 'UPDATING BADGE ON-CHAIN…';
+            try {
+                const formData = new FormData();
+                formData.append('auth', new Blob([JSON.stringify(state.auth)], { type: 'application/json' }), 'auth.json');
+                formData.append('assetId', new Blob([assetId], { type: 'text/plain' }), 'assetId.txt');
+                if (badgeWallet) {
+                    formData.append('badgeWallet', new Blob([badgeWallet], { type: 'text/plain' }), 'badgeWallet.txt');
+                }
+                const typedName = (els.employeeName?.value || '').trim();
+                if (typedName) {
+                    formData.append('employeeName', new Blob([typedName], { type: 'text/plain' }), 'employeeName.txt');
+                }
+                // Re-use the currently selected file (if any) as a new PFP source.
+                if (state.selectedFile) {
+                    formData.append('image', state.selectedFile, state.selectedFile.name || 'upload.png');
+                }
+                const res = await fetch('/api/badge/resync', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (!res.ok) throw new Error(humanizeApiError(String(data.error || 'resync failed')));
+
+                if (data.badgeTraits) {
+                    setBadgePreview({
+                        ...data.badgeTraits,
+                        wallet: data.badgeWallet || badgeWallet || state.walletAddress,
+                    });
+                }
+                if (data.pfpImageUrl) setBadgePfp(data.pfpImageUrl);
+                if (line) line.textContent = 'UPDATED · TX ' + (data.badgeUpdateSignature || '').slice(0, 8) + '…';
+                await loadResyncStatus();
+            } catch (err) {
+                if (line) line.textContent = humanizeApiError(err.message) || 'resync failed';
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        loadStats();
+        setInterval(loadStats, 30000);
+
+    </script>
+    <!-- Load Base64 Assets to prevent CORS/Tainted Canvas issues -->
+    <script src="./PRINTRN _ The Print Intern_files/assets.js.download"></script>
+
+    <script>
+        // Meme Generator Core Logic (v2.0 - Draggable & Advanced)
+        const canvas = document.getElementById('meme-canvas');
+        const ctx = canvas.getContext('2d');
+        const bgBtns = document.querySelectorAll('.situation-btn');
+        const textTop = document.getElementById('meme-text-top');
+        const textBottom = document.getElementById('meme-text-bottom');
+        const downloadBtn = document.getElementById('download-meme');
+        const randomBtn = document.getElementById('random-meme');
+        const uploadBg = document.getElementById('upload-bg');
+        
+        const scaleInput = document.getElementById('intern-scale');
+        const rotateInput = document.getElementById('intern-rotate');
+        const opacityInput = document.getElementById('intern-opacity');
+        const resetBtn = document.getElementById('reset-intern');
+        const flipBtn = document.getElementById('flip-intern');
+        const clearBtn = document.getElementById('clear-text');
+
+        let currentBg = new Image();
+        let internImg = new Image();
+        
+        // Only use anonymous for external URLs to avoid breaking local file:// access
+        const setImgSrc = (img, src) => {
+            if (src.startsWith('http')) img.crossOrigin = "anonymous";
+            else img.removeAttribute('crossOrigin');
+            img.src = src;
+        };
+
+        let processedInternImg = null;
+
+        function processSticker(img) {
+            try {
+                const pCanvas = document.createElement('canvas');
+                const pCtx = pCanvas.getContext('2d');
+                pCanvas.width = img.width;
+                pCanvas.height = img.height;
+                pCtx.drawImage(img, 0, 0);
+                
+                const imageData = pCtx.getImageData(0, 0, pCanvas.width, pCanvas.height);
+                const data = imageData.data;
+                
+                // 1. High-Fidelity Background Removal with Anti-Aliasing
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i], g = data[i+1], b = data[i+2];
+                    const brightness = (r + g + b) / 3;
+                    if (brightness > 220) {
+                        // Smoothly transition alpha for 'friendly' edges
+                        const alpha = Math.max(0, Math.min(255, (255 - brightness) * 5));
+                        data[i+3] = alpha;
+                    }
+                }
+                pCtx.putImageData(imageData, 0, 0);
+                
+                // 2. Premium 'Sticker' Border (Clean & Smooth)
+                const bCanvas = document.createElement('canvas');
+                const bCtx = bCanvas.getContext('2d');
+                const border = 12;
+                bCanvas.width = img.width + border * 2;
+                bCanvas.height = img.height + border * 2;
+                
+                // Draw the 'Die-Cut' white backing with rounded edges
+                bCtx.fillStyle = '#FFFFFF';
+                bCtx.shadowColor = 'rgba(255, 255, 255, 0.4)';
+                bCtx.shadowBlur = 4;
+                
+                // Multiple draws for a perfect silhouette border
+                for (let angle = 0; angle < 360; angle += 15) {
+                    const x = border + Math.cos(angle * Math.PI / 180) * border;
+                    const y = border + Math.sin(angle * Math.PI / 180) * border;
+                    bCtx.drawImage(pCanvas, x, y);
+                }
+                
+                // Source-in to turn the silhouette into a solid white border
+                bCtx.globalCompositeOperation = 'source-in';
+                bCtx.fillRect(0, 0, bCanvas.width, bCanvas.height);
+                
+                // Draw the original processed hat on top
+                bCtx.globalCompositeOperation = 'source-over';
+                bCtx.shadowBlur = 0;
+                bCtx.drawImage(pCanvas, border, border);
+                
+                return bCanvas;
+            } catch (e) {
+                console.warn("Sticker processing fallback (likely CORS):", e);
+                return img;
+            }
+        }
+
+        internImg.onload = () => {
+            processedInternImg = processSticker(internImg);
+            drawMeme();
+        };
+        internImg.onerror = () => console.error("Failed to load intern image");
+        
+        // Set default sticker to Intern Hat (Base64 from assets.js)
+        const internSrc = (typeof ASSETS !== 'undefined' && ASSETS.memegen) ? ASSETS.memegen : 'images/memegen.jpg';
+        setImgSrc(internImg, internSrc);
+
+        // State
+        let internState = {
+            x: 400,
+            y: 400,
+            scale: 0.5,
+            rotation: 0,
+            opacity: 1,
+            flipped: false,
+            dragging: false
+        };
+
+        const presets = [
+            ["READY TO PRINT", "INTERN MODE"],
+            ["WEN MOON?", "WEN PRINT."],
+            ["NO COFFEE", "NO CODE"],
+            ["SOLANA SUMMER", "VIBES"],
+            ["JUST THE INTERN", "STAY HUMBLE"],
+            ["PRINTER", "GO BRRRRR"],
+            ["BACK TO WORK", "KEEP PRINTING"],
+            ["GRINDING", "NON-STOP"]
+        ];
+
+        function initGenerator() {
+            // Corrected selector to match .situation-btn class in HTML
+            const firstBg = document.querySelector('.situation-btn img');
+            
+            // Set up onload listener BEFORE setting source
+            currentBg.onload = () => drawMeme();
+            currentBg.onerror = () => console.error("Failed to load background image");
+            
+            if (firstBg) {
+                const src = firstBg.getAttribute('src') || firstBg.src;
+                // Map path to Base64 key
+                let base64Src = src;
+                if (typeof ASSETS !== 'undefined') {
+                    if (src.includes('meme1')) base64Src = ASSETS.meme1;
+                    else if (src.includes('meme2')) base64Src = ASSETS.meme2;
+                    else if (src.includes('meme3')) base64Src = ASSETS.meme3;
+                }
+                setImgSrc(currentBg, base64Src);
+            } else {
+                const fallback = (typeof ASSETS !== 'undefined' && ASSETS.meme1) ? ASSETS.meme1 : 'images/meme1.jpg';
+                setImgSrc(currentBg, fallback);
+            }
+            
+            setupInteraction();
+            drawMeme(); // Initial force draw
+        }
+
+        function drawMeme() {
+            if (!currentBg.complete || !internImg.complete) return;
+
+            canvas.width = 800;
+            canvas.height = 800;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw BG
+            ctx.drawImage(currentBg, 0, 0, canvas.width, canvas.height);
+
+            // Draw Intern
+            ctx.save();
+            ctx.globalAlpha = internState.opacity;
+            ctx.translate(internState.x, internState.y);
+            ctx.rotate(internState.rotation * Math.PI / 180);
+            if (internState.flipped) ctx.scale(-1, 1);
+            
+            const w = 400 * internState.scale;
+            const h = 400 * internState.scale;
+
+            // --- Elegant Effects ---
+            // 1. Subtle Radial Glow (Brand Color)
+            const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, w/2 * 1.4);
+            glow.addColorStop(0, 'rgba(79, 70, 229, 0.2)');
+            glow.addColorStop(1, 'rgba(79, 70, 229, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(0, 0, w/2 * 1.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 2. Premium Drop Shadow
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+            ctx.shadowOffsetY = 10;
+            ctx.shadowOffsetX = 5;
+
+            // 3. High-Quality Smoothing
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            // Draw the Hat (Use processed version if available)
+            const displayImg = processedInternImg || internImg;
+            ctx.drawImage(displayImg, -w/2, -h/2, w, h);
+            ctx.restore();
+
+            // Draw Text
+            drawMemeText(textTop.value, 80, true);
+            drawMemeText(textBottom.value, canvas.height - 40, false);
+
+            // Branding
+            ctx.font = 'bold 12px Courier New';
+            ctx.fillStyle = 'rgba(79, 70, 229, 0.5)';
+            ctx.textAlign = 'right';
+            ctx.fillText('PRINTRN_CORE_ENGINE_V2', canvas.width - 20, 30);
+            
+            updateValueLabels();
+        }
+
+        function drawMemeText(text, y, isTop) {
+            if (!text) return;
+            const words = text.toUpperCase();
+            ctx.font = 'bold 70px Bungee, cursive';
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = 'black';
+            ctx.lineWidth = 10;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = isTop ? 'top' : 'bottom';
+            
+            ctx.strokeText(words, canvas.width / 2, y);
+            ctx.fillText(words, canvas.width / 2, y);
+        }
+
+        function updateValueLabels() {
+            document.getElementById('val-scale').innerText = internState.scale.toFixed(2) + 'x';
+            document.getElementById('val-rotate').innerText = internState.rotation + '°';
+            document.getElementById('val-opacity').innerText = Math.round(internState.opacity * 100) + '%';
+        }
+
+        // Interaction
+        function setupInteraction() {
+            const getCoords = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                return {
+                    x: ( (e.clientX || e.touches[0].clientX) - rect.left) * scaleX,
+                    y: ( (e.clientY || e.touches[0].clientY) - rect.top) * scaleY
+                };
+            };
+
+            const startDrag = (e) => {
+                const coords = getCoords(e);
+                const dx = coords.x - internState.x;
+                const dy = coords.y - internState.y;
+                // Detect hit within the sticker bounds (square area)
+                const halfSize = (200 * internState.scale);
+                if (Math.abs(dx) < halfSize && Math.abs(dy) < halfSize) {
+                    internState.dragging = true;
+                    e.preventDefault();
+                }
+            };
+
+            const doDrag = (e) => {
+                if (!internState.dragging) return;
+                const coords = getCoords(e);
+                internState.x = coords.x;
+                internState.y = coords.y;
+                drawMeme();
+                e.preventDefault();
+            };
+
+            const stopDrag = () => {
+                internState.dragging = false;
+            };
+
+            canvas.addEventListener('mousedown', startDrag);
+            window.addEventListener('mousemove', doDrag);
+            window.addEventListener('mouseup', stopDrag);
+
+            canvas.addEventListener('touchstart', startDrag);
+            window.addEventListener('touchmove', doDrag);
+            window.addEventListener('touchend', stopDrag);
+        }
+
+        // Controls - Bind to .situation-btn
+        bgBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                bgBtns.forEach(b => b.classList.remove('active', 'border-[#4F46E5]'));
+                btn.classList.add('active', 'border-[#4F46E5]');
+                const newSrc = btn.dataset.bg;
+                if (newSrc) {
+                    // Map path to Base64 key
+                    let base64Src = newSrc;
+                    if (typeof ASSETS !== 'undefined') {
+                        if (newSrc.includes('meme1')) base64Src = ASSETS.meme1;
+                        else if (newSrc.includes('meme2')) base64Src = ASSETS.meme2;
+                        else if (newSrc.includes('meme3')) base64Src = ASSETS.meme3;
+                    }
+                    setImgSrc(currentBg, base64Src);
+                }
+            });
+        });
+
+        uploadBg.addEventListener('change', (e) => {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                currentBg.src = event.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        });
+
+        scaleInput.addEventListener('input', (e) => { internState.scale = parseFloat(e.target.value); drawMeme(); });
+        rotateInput.addEventListener('input', (e) => { internState.rotation = parseInt(e.target.value); drawMeme(); });
+        opacityInput.addEventListener('input', (e) => { internState.opacity = parseFloat(e.target.value); drawMeme(); });
+        
+        flipBtn.addEventListener('click', () => { internState.flipped = !internState.flipped; drawMeme(); });
+        resetBtn.addEventListener('click', () => {
+            internState = { ...internState, x: 400, y: 400, scale: 0.5, rotation: 0, opacity: 1 };
+            scaleInput.value = 0.5;
+            rotateInput.value = 0;
+            opacityInput.value = 1;
+            drawMeme();
+        });
+
+        [textTop, textBottom].forEach(el => el.addEventListener('input', drawMeme));
+        
+        clearBtn.addEventListener('click', () => {
+            textTop.value = '';
+            textBottom.value = '';
+            drawMeme();
+        });
+
+        randomBtn.addEventListener('click', () => {
+            const p = presets[Math.floor(Math.random() * presets.length)];
+            textTop.value = p[0];
+            textBottom.value = p[1];
+            drawMeme();
+        });
+
+        // --- ACTION HANDLERS ---
+
+        // Download Logic
+        if (downloadBtn) {
+            downloadBtn.addEventListener('click', () => {
+                try {
+                    drawMeme();
+                    const dataUrl = canvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.download = `printrn-${Date.now()}.png`;
+                    link.href = dataUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } catch (err) {
+                    console.error('Download Error:', err);
+                    alert('Download Error: ' + err.message + '\n\nTry right-clicking the preview and choosing "Save Image As".');
+                    
+                    // Fallback: Open in new window
+                    try {
+                        const dataUrl = canvas.toDataURL('image/png');
+                        const win = window.open();
+                        win.document.write('<img src="' + dataUrl + '" style="max-width:100%; border:10px solid #4F46E5;">');
+                    } catch (e) {}
+                }
+            });
+        }
+
+        // Initialize Everything
+        initGenerator();
+
+    </script>
+
+</body></html>

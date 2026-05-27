@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(curl -s \"https://api.anthropic.com/v1/design/h/1Ck7muDdHqZpMwoxqRi8yA?open_file=PRINTR+Pack+-+Design+Doc.html\")",
+      "Bash(curl -s --compressed \"https://api.anthropic.com/v1/design/h/1Ck7muDdHqZpMwoxqRi8yA?open_file=PRINTR+Pack+-+Design+Doc.html\" -H \"Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\" -H \"Accept-Encoding: gzip, deflate\")",
+      "Bash(curl -s --compressed \"https://api.anthropic.com/v1/design/h/1Ck7muDdHqZpMwoxqRi8yA?open_file=PRINTR+Pack+-+Design+Doc.html\" -H \"Accept: text/html,application/xhtml+xml\" -o /tmp/design_doc.html)",
+      "Bash(echo \"Exit: $?\")",
+      "Read(//tmp/**)",
+      "Bash(mv /tmp/design_doc.html /tmp/design_doc.html.gz)",
+      "Bash(gunzip /tmp/design_doc.html.gz)",
+      "Bash(mkdir -p /tmp/design_doc)",
+      "Bash(tar -xf /tmp/design_doc.html -C /tmp/design_doc)",
+      "Bash(xargs ls -la)",
+      "Bash(cp /tmp/design_doc/pritrn/project/assets/cards/*.jpg \"C:/Users/epj33/Desktop/PrintrTrn/printrn-site/printrn-pack/assets/cards/\")",
+      "Bash(cp /tmp/design_doc/pritrn/project/assets/cards/*.png \"C:/Users/epj33/Desktop/PrintrTrn/printrn-site/printrn-pack/assets/cards/\")",
+      "Bash(cp /tmp/design_doc/pritrn/project/assets/mascot-cutout.png \"C:/Users/epj33/Desktop/PrintrTrn/printrn-site/printrn-pack/assets/\")",
+      "Bash(cp /tmp/design_doc/pritrn/project/assets/mascot.png \"C:/Users/epj33/Desktop/PrintrTrn/printrn-site/printrn-pack/assets/\")",
+      "Bash(cp /tmp/design_doc/pritrn/project/pack.css \"C:/Users/epj33/Desktop/PrintrTrn/printrn-site/printrn-pack/pack.css\")",
+      "Bash(cp /tmp/design_doc/pritrn/project/card-face.jsx \"C:/Users/epj33/Desktop/PrintrTrn/printrn-site/printrn-pack/card-face.jsx\")",
+      "Bash(cp /tmp/design_doc/pritrn/project/pack-rip.jsx \"C:/Users/epj33/Desktop/PrintrTrn/printrn-site/printrn-pack/pack-rip.jsx\")",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}

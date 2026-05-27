@@ -1,0 +1,14 @@
+{
+  "tokens": [
+    {
+      "symbol": "PRINTRN",
+      "name": "PRINTRN",
+      "mint": "PASTE_PRINTRN_MINT_HERE",
+      "chainId": "solana",
+      "cashtag": "$PRINTRN",
+      "xHandle": "",
+      "pairUrl": "",
+      "poolAccounts": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "printrn-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "nodemon",
+    "dev:tsx": "tsx watch src/index.ts",
+    "create-tree": "tsx src/scripts/create-tree.ts",
+    "close-empty-tree": "tsx src/scripts/close-empty-tree.ts",
+    "dev-reset-minted": "tsx src/scripts/dev-reset-minted-badges.ts",
+    "cleanup-orphans": "node dist/scripts/cleanup-orphans.js",
+    "cleanup-orphans:dry-run": "node dist/scripts/cleanup-orphans.js --dry-run",
+    "backfill-staking": "tsx src/scripts/backfill-staking.ts",
+    "reset-staking-index": "tsx src/scripts/reset-staking-index.ts",
+    "verify-mainnet": "npm run build && node dist/scripts/verify-mainnet-config.js",
+    "verify-mainnet:dev": "tsx src/scripts/verify-mainnet-config.ts",
+    "setup-x-eco-bot-webhook": "tsx src/scripts/setup-x-eco-bot-webhook.ts",
+    "prepare-local-db": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/prepare-local-dev-db.ps1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@irys/upload": "^0.0.15",
+    "@irys/upload-solana": "^0.1.8",
+    "@metaplex-foundation/mpl-bubblegum": "^5.0.2",
+    "@metaplex-foundation/mpl-token-metadata": "^3.4.0",
+    "@metaplex-foundation/umi": "^1.5.1",
+    "@metaplex-foundation/umi-bundle-defaults": "^1.5.1",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "@types/better-sqlite3": "^7.6.13",
+    "better-sqlite3": "^12.10.0",
+    "bs58": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "sharp": "^0.34.5",
+    "tweetnacl": "^1.0.3",
+    "ws": "^8.20.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.1.0",
+    "@types/node": "^25.7.0",
+    "@types/ws": "^8.18.1",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

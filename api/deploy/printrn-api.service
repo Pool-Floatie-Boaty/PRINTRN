@@ -1,0 +1,18 @@
+[Unit]
+Description=PRINTRN API (Gemini image edit + Solana mint)
+After=network.target
+
+[Service]
+Type=simple
+User=printrn
+Group=printrn
+WorkingDirectory=/opt/printrn-api
+EnvironmentFile=/opt/printrn-api/.env
+ExecStart=/usr/bin/node /opt/printrn-api/dist/index.js
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

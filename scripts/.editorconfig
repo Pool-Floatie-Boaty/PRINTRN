@@ -1,0 +1,6 @@
+# WSL/bash require LF in shell scripts under this tree.
+root = true
+
+[*.sh]
+end_of_line = lf
+insert_final_newline = true

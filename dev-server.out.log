@@ -1,0 +1,18 @@
+
+> printrn-api@0.1.0 start
+> node dist/index.js
+
+◇ injected env (44) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (21) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[printrn-api] also serving static site from C:\Users\epj33\Desktop\PrintrTrn\printrn-site
+[printrn-api] listening on http://127.0.0.1:3011
+[printrn-api] mints written to C:\Users\epj33\Desktop\PrintrTrn\api\public\mints
+[printrn-api] PRINTRN context: mainnet-beta mint=J5shYr3Gnxu4VzsVmEV6f5v9pMYGg42U5kURAtxNbrrr
+[printrn-api] NFT mint network: mainnet-beta
+[printrn-api] NFT mint fee payer: user
+[printrn-api] staking leaderboard proxied from https://printrn.online
+[staking-indexer] disabled via STAKING_INDEXER_ENABLED=false
+[x-mention-indexer] disabled (set X_API_KEY + X_API_SECRET or X_BEARER_TOKEN; X_MENTION_INDEXER_ENABLED=true)
+[x-top-tweet-verifier] disabled (set X credentials; X_TOP_TWEET_VERIFIER_ENABLED=true)
+[x-ai-curation] auto schedule off (default). Run from admin dashboard or set X_AI_CURATION_AUTO_SCHEDULE=true.
+[x-eco-bot] ready tokens=4 dryRun=false minBuy=$500

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRINTRN</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #050505;
+      color: #ffffff;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(79, 70, 229, 0.18), transparent 28%),
+        radial-gradient(circle at 78% 82%, rgba(245, 158, 11, 0.16), transparent 30%),
+        #050505;
+      padding: 24px;
+    }
+
+    main {
+      width: min(980px, 100%);
+      text-align: center;
+    }
+
+    p {
+      margin: 0;
+      font-size: clamp(32px, 8vw, 86px);
+      line-height: 1.04;
+      letter-spacing: 0;
+      text-transform: none;
+      text-wrap: balance;
+      text-shadow: 0 5px 0 #000, 0 0 36px rgba(255, 255, 255, 0.12);
+    }
+
+    p + p {
+      margin-top: 24px;
+      color: #f59e0b;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p>i'M sOrRy SeR mY eNgLiSh IsN't ThAt GrEaT</p>
+    <p>i DiDn'T dO aNyThInG I sWeAr I jUsT fAt FiNgErEd It</p>
+  </main>
+</body>
+</html>

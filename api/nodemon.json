@@ -1,0 +1,16 @@
+{
+  "watch": ["src", ".env", ".env.local"],
+  "ext": "ts,js,json,env",
+  "ignore": [
+    "src/**/*.test.ts",
+    "data/**",
+    "dist/**",
+    "public/**",
+    "node_modules/**"
+  ],
+  "exec": "tsx src/index.ts",
+  "delay": 500,
+  "env": {
+    "STATIC_SITE_DIR": "../printrn-site"
+  }
+}

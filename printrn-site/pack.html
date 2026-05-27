@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PRINTR Pack · Series 01 — PRINTRN</title>
+<link rel="icon" type="image/png" href="./PRINTRN _ The Print Intern_files/print.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=Bungee&family=JetBrains+Mono:wght@400;700&display=swap" />
+<link rel="stylesheet" href="./printrn-pack/pack.css" />
+<style>
+  /* ── page shell ── */
+  body { margin: 0; background: #0F172A; color: white; }
+
+  /* ── hero ── */
+  .pack-hero {
+    padding: 140px 24px 80px;
+    background:
+      radial-gradient(circle at 20% 35%, rgba(79,70,229,0.30), transparent 50%),
+      radial-gradient(circle at 80% 65%, rgba(239,68,68,0.18), transparent 50%),
+      #0a0e1c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+  }
+  .pack-hero__tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(79,70,229,0.4);
+    background: rgba(79,70,229,0.12);
+    color: #b6b3ff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .pack-hero__title {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(52px, 10vw, 128px);
+    line-height: 0.9;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+  .pack-hero__title em { font-style: normal; color: #EF4444; }
+  .pack-hero__sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    line-height: 1.55;
+    margin: 0 auto 48px;
+  }
+
+  /* ── buy card ── */
+  .buy-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 24px;
+    padding: 32px 36px;
+    max-width: 460px;
+    width: 100%;
+  }
+  .buy-card__price {
+    font-family: 'Bungee', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: white;
+  }
+  .buy-card__price span { color: #F59E0B; }
+  .buy-card__per {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    margin-top: -14px;
+  }
+  .buy-card__split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+  .buy-card__pill {
+    background: rgba(0,0,0,0.4);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .buy-card__pill-val {
+    font-family: 'Bungee', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+  }
+  .buy-card__pill-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+  .buy-card__pill--burn .buy-card__pill-val { color: #EF4444; }
+  .buy-card__pill--treas .buy-card__pill-val { color: #F59E0B; }
+  .buy-card__treasury {
+    width: 100%;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.05em;
+    word-break: break-all;
+    line-height: 1.5;
+  }
+  .buy-card__treasury strong { color: rgba(255,255,255,0.65); display: block; letter-spacing: 0.15em; margin-bottom: 4px; }
+  .buy-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 12px;
+    border: none;
+    font-family: 'Bungee', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    background: rgba(79,70,229,0.15);
+    border: 2px dashed rgba(79,70,229,0.5);
+    color: rgba(255,255,255,0.4);
+  }
+  .buy-btn__badge {
+    position: absolute;
+    top: 50%; right: 18px;
+    transform: translateY(-50%);
+    background: #EF4444;
+    color: white;
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.15em;
+  }
+
+  /* ── demo section ── */
+  .demo-section {
+    padding: 16px 0 0;
+    background:
+      radial-gradient(ellipse at center, rgba(79,70,229,0.14), transparent 60%),
+      #060912;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .demo-section__head {
+    text-align: center;
+    padding: 40px 24px 0;
+  }
+  .demo-section__tag {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(239,68,68,0.35);
+    color: #ffc2c2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .demo-section__title {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    margin: 0 0 10px;
+    line-height: 1;
+  }
+  .demo-section__note {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    margin-bottom: 0;
+  }
+  .demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    padding: 20px 24px 48px;
+  }
+
+  /* ── roster section ── */
+  .roster-section {
+    padding: 64px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-family: 'Bungee', sans-serif;
+    font-size: 13px;
+    color: #4F46E5;
+    letter-spacing: 0.3em;
+    margin: 0 0 8px;
+  }
+  .section-title {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    margin: 0 0 14px;
+    line-height: 1;
+  }
+  .section-body {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 640px;
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  /* ── rarity tiles ── */
+  .odds-section {
+    background: #0a0e1c;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 64px 24px;
+  }
+  .odds-inner { max-width: 1280px; margin: 0 auto; }
+  .rarity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-top: 28px; }
+  .rarity-tile {
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--r-color, #4F46E5);
+    box-shadow: 0 0 28px var(--r-glow, rgba(79,70,229,0.2));
+  }
+  .rarity-tile__name { font-family: 'Bungee', sans-serif; font-size: 20px; color: var(--r-color); letter-spacing: 0.05em; }
+  .rarity-tile__sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.45); letter-spacing: 0.2em; margin-top: 3px; }
+  .rarity-tile__odds { font-family: 'Archivo Black', sans-serif; font-size: 28px; margin: 10px 0 5px; }
+  .rarity-tile__desc { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  /* ── pack details ── */
+  .pack-details {
+    padding: 64px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .detail-block {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .detail-block__icon { font-size: 28px; margin-bottom: 12px; }
+  .detail-block__title { font-family: 'Bungee', sans-serif; font-size: 16px; letter-spacing: 0.1em; margin: 0 0 8px; color: #F59E0B; }
+  .detail-block__body { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+  .detail-block__body code { background: rgba(0,0,0,0.5); padding: 1px 5px; border-radius: 3px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fff36a; word-break: break-all; }
+
+  /* ── footer note ── */
+  .pack-footer {
+    text-align: center;
+    padding: 40px 24px 80px;
+    background: #0a0e1c;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    line-height: 2;
+  }
+</style>
+</head>
+<body>
+
+<!-- shared nav -->
+<script src="./js/site-nav.js"></script>
+
+<!-- ── HERO ── -->
+<section class="pack-hero">
+  <div class="pack-hero__tag">Series 01 · 20 Cards · Coming Soon</div>
+  <h1 class="pack-hero__title">PRINTR <em>PACK.</em></h1>
+  <p class="pack-hero__sub">Collectible card NFTs from the PRINTRN universe. 5 cards per pack. One guaranteed Uncommon or better. Legendaries shimmer.</p>
+
+  <div class="buy-card">
+    <div class="buy-card__price">$<span>2.00</span></div>
+    <div class="buy-card__per">per pack · paid in $PRINTRN</div>
+
+    <div class="buy-card__split">
+      <div class="buy-card__pill buy-card__pill--burn">
+        <div class="buy-card__pill-val">50%</div>
+        <div class="buy-card__pill-lbl">🔥 Burned</div>
+      </div>
+      <div class="buy-card__pill buy-card__pill--treas">
+        <div class="buy-card__pill-val">50%</div>
+        <div class="buy-card__pill-lbl">Treasury</div>
+      </div>
+    </div>
+
+    <div class="buy-card__treasury">
+      <strong>Treasury Wallet</strong>
+      NTRNNpHtX4cNbBNDhJgQLkZiGebSGmQKyqKrnmHiD2d
+    </div>
+
+    <button class="buy-btn" disabled>
+      Buy Pack
+      <span class="buy-btn__badge">COMING SOON</span>
+    </button>
+  </div>
+</section>
+
+<!-- ── DEMO ── -->
+<section class="demo-section">
+  <div class="demo-section__head">
+    <div class="demo-section__tag">Preview · No wallet needed</div>
+    <h2 class="demo-section__title">Try the rip.</h2>
+    <p class="demo-section__note">Click the pack · Click each card to flip · Toggle SFX top-right</p>
+  </div>
+  <div id="rip-mount"></div>
+  <div class="demo-controls">
+    <button id="new-pack" class="btn btn--primary">↻ RIP ANOTHER</button>
+    <button id="flip-all" class="btn btn--ghost">FLIP ALL</button>
+  </div>
+</section>
+
+<!-- ── ODDS ── -->
+<section class="odds-section">
+  <div class="odds-inner">
+    <div class="section-eyebrow">02 · RARITY SYSTEM</div>
+    <h2 class="section-title">Five tiers. Office hierarchy.</h2>
+    <p class="section-body">4 weighted draws + 1 guaranteed Uncommon-or-better per pack.</p>
+    <div id="rarity-mount" class="rarity-grid"></div>
+  </div>
+</section>
+
+<!-- ── ROSTER ── -->
+<section class="roster-section">
+  <div class="section-eyebrow">03 · Series 01 · 20 Cards</div>
+  <h2 class="section-title">The Office Files.</h2>
+  <p class="section-body">The full cast of the PRINTRN universe — from The Intern to the Legendary PRINTRN himself.</p>
+  <div id="roster-mount"></div>
+</section>
+
+<!-- ── PACK DETAILS ── -->
+<div style="background:#0a0e1c;border-top:1px solid rgba(255,255,255,0.07)">
+  <div class="pack-details">
+    <div class="detail-block">
+      <div class="detail-block__icon">📦</div>
+      <div class="detail-block__title">Pack Contents</div>
+      <div class="detail-block__body">5 cards per pack. 4 random draws from the full weighted pool. 1 slot guaranteed Uncommon or better. Odds are verifiable — the draw engine is open source in <code>roster.js</code>.</div>
+    </div>
+    <div class="detail-block">
+      <div class="detail-block__icon">🔥</div>
+      <div class="detail-block__title">Tokenomics</div>
+      <div class="detail-block__body">Every pack purchase splits the $PRINTRN payment: <strong style="color:white">50% burned</strong> (permanently removed from supply) and <strong style="color:white">50%</strong> sent to the treasury at <code>NTRNNpHtX4cNbBNDhJgQLkZiGebSGmQKyqKrnmHiD2d</code>.</div>
+    </div>
+    <div class="detail-block">
+      <div class="detail-block__icon">⛓️</div>
+      <div class="detail-block__title">On-Chain</div>
+      <div class="detail-block__body">Cards are cNFTs on Solana — same Merkle tree and Pinata pipeline as the Employee Badge. The pack itself burns on rip; your wallet receives 5 new card NFTs in the same transaction.</div>
+    </div>
+    <div class="detail-block">
+      <div class="detail-block__icon">✨</div>
+      <div class="detail-block__title">Edition Caps</div>
+      <div class="detail-block__body">Common: 1024 each · Uncommon: 512 each · Rare: 256 each · Epic: 64 each · Legendary: 16. Once an edition sells out the rarity engine skips it.</div>
+    </div>
+  </div>
+</div>
+
+<footer class="pack-footer">
+  PRINTR PACK · Series 01 · 2026 · printr.money
+</footer>
+
+<!-- scripts -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- load roster then rewrite asset paths to the subfolder -->
+<script src="./printrn-pack/roster.js"></script>
+<script>
+  window.__packMascotSrc = './printrn-pack/assets/mascot-cutout.png';
+  window.ROSTER.forEach(function(c) {
+    if (c.art && !c.art.startsWith('http') && !c.art.startsWith('./printrn-pack/')) {
+      c.art = './printrn-pack/' + c.art;
+    }
+  });
+</script>
+
+<script type="text/babel" src="./printrn-pack/card-face.jsx"></script>
+<script type="text/babel" src="./printrn-pack/pack-rip.jsx"></script>
+
+<script type="text/babel">
+const { useEffect, useState, useRef } = React;
+
+// ── Pack rip widget ──────────────────────────────────────────
+function RipApp() {
+  const [resetKey, setResetKey] = useState(0);
+  useEffect(() => {
+    const newBtn = document.getElementById('new-pack');
+    const flipBtn = document.getElementById('flip-all');
+    const newH = () => setResetKey(k => k + 1);
+    const flipH = () => {
+      document.querySelectorAll('#rip-mount .fan__slot:not(.is-flipped)')
+        .forEach((s, i) => setTimeout(() => s.click(), i * 180));
+    };
+    newBtn?.addEventListener('click', newH);
+    flipBtn?.addEventListener('click', flipH);
+    return () => { newBtn?.removeEventListener('click', newH); flipBtn?.removeEventListener('click', flipH); };
+  }, []);
+  return <PackRip key={resetKey} />;
+}
+ReactDOM.createRoot(document.getElementById('rip-mount')).render(<RipApp />);
+
+// ── Rarity tiles ─────────────────────────────────────────────
+function RarityTiles() {
+  const items = [
+    { key: 'COMMON',    odds: '60%', desc: 'Cream paper, black header, no foil. The everyday office cast.' },
+    { key: 'UNCOMMON',  odds: '25%', desc: 'Green ink-stamp accent. Dept specialists.' },
+    { key: 'RARE',      odds: '10%', desc: 'Indigo trim + heavier shadow. Named characters from the lore.' },
+    { key: 'EPIC',      odds: '4%',  desc: 'Rotating holographic border.' },
+    { key: 'LEGENDARY', odds: '1%',  desc: 'Full holo background + gold foil. PRINTRN himself.' },
+  ];
+  return <>
+    {items.map(it => {
+      const s = RARITY_STYLE[it.key];
+      return (
+        <div key={it.key} className="rarity-tile" style={{'--r-color': s.color, '--r-glow': s.glow}}>
+          <div className="rarity-tile__name">{s.label}</div>
+          <div className="rarity-tile__sub">{it.key}</div>
+          <div className="rarity-tile__odds">{it.odds}</div>
+          <div className="rarity-tile__desc">{it.desc}</div>
+        </div>
+      );
+    })}
+  </>;
+}
+ReactDOM.createRoot(document.getElementById('rarity-mount')).render(<RarityTiles />);
+
+// ── Roster grid ──────────────────────────────────────────────
+function RosterGrid() {
+  const grouped = {};
+  ROSTER.forEach(c => { (grouped[c.rarity] = grouped[c.rarity] || []).push(c); });
+  const order = ['LEGENDARY', 'EPIC', 'RARE', 'UNCOMMON', 'COMMON'];
+  return <>
+    {order.map(rar => {
+      const s = RARITY_STYLE[rar];
+      const cards = grouped[rar] || [];
+      return (
+        <div key={rar} className="roster__group">
+          <h3 className="roster__group-h" style={{color: s.color}}>{s.label} · {rar}</h3>
+          <div className="roster__group-meta">{cards.length} CARDS · {s.weight}% WEIGHT</div>
+          <div className="roster">
+            {cards.map(c => <CardFront key={c.id} data={c} size="xs" />)}
+          </div>
+        </div>
+      );
+    })}
+  </>;
+}
+ReactDOM.createRoot(document.getElementById('roster-mount')).render(<RosterGrid />);
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "printrn-pack",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-p", "3456", "printrn-site/printrn-pack"],
+      "port": 3456
+    },
+    {
+      "name": "printrn-site",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-p", "3457", "printrn-site"],
+      "port": 3457
+    }
+  ]
+}

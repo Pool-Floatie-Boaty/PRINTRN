@@ -1,0 +1,17 @@
+{
+  "name": "printrn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Root convenience scripts for the PRINTRN site + API.",
+  "scripts": {
+    "dev": "npm --prefix api run dev",
+    "build": "npm --prefix api run build",
+    "start": "npm --prefix api start",
+    "create-tree": "npm --prefix api run create-tree",
+    "cleanup-orphans": "npm --prefix api run cleanup-orphans",
+    "cleanup-orphans:dry-run": "npm --prefix api run cleanup-orphans:dry-run",
+    "backfill-staking": "npm --prefix api run backfill-staking",
+    "reset-staking-index": "npm --prefix api run reset-staking-index",
+    "prepare-local-db": "npm --prefix api run prepare-local-db"
+  }
+}

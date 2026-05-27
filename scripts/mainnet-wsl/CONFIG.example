@@ -1,0 +1,14 @@
+# Optional overrides for scripts/mainnet-wsl/*.sh (copy to CONFIG to customize).
+#
+# Defaults (no CONFIG needed):
+#   PRINTRN_API_DIR = <repo>/api
+#   PRINTRN_HEALTH_URL = http://127.0.0.1:3001/api/health
+#
+# These scripts edit local api/.env (with backup) and call on-chain mainnet RPC.
+# Production server deploy is still DEPLOY.md — this folder is local prep only.
+
+# PRINTRN_API_DIR="/home/you/projects/PrintrTrn/api"
+# PRINTRN_HEALTH_URL="http://127.0.0.1:3001/api/health"
+
+# For ./06-helius-get-asset.sh only (do not commit real keys).
+# HELIUS_API_KEY="paste-helius-key-here"

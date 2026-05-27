@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PRINTRN | Admin</title>
+  <link rel="icon" type="image/png" href="./PRINTRN _ The Print Intern_files/print.jpg">
+  <link rel="apple-touch-icon" href="./PRINTRN _ The Print Intern_files/print.jpg">
+  <script src="./PRINTRN _ The Print Intern_files/saved_resource"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=Bungee&family=JetBrains+Mono:wght@400;700&display=swap">
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --secondary: #EF4444;
+      --accent: #F59E0B;
+      --dark: #0F172A;
+      --panel: #182235;
+      --panel-strong: #202b40;
+      --ink: #F8FAFC;
+      --muted: #A8B3C7;
+      --line: rgba(255,255,255,0.13);
+      --good: #86efac;
+      --warn: #fca5a5;
+      --card: rgba(255,255,255,0.055);
+      --bd: rgba(255,255,255,0.13);
+    }
+    html,
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--dark);
+      color: white;
+      overflow-x: hidden;
+    }
+    body { margin: 0; min-height: 100vh; }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .font-meme,
+    button,
+    .nav-link,
+    .mobile-nav-link,
+    pre {
+      font-family: 'Inter', sans-serif;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .font-meme {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .font-meme { text-transform: uppercase; }
+    .hidden { display: none; }
+    .bg-meme-gradient { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); }
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after { width: 100%; }
+    .bg-dark { background-color: #0D0D0D !important; }
+    main { max-width: 980px; margin: 0 auto; padding: 10rem 1.25rem 3rem; }
+    .admin-hero { margin-bottom: 1.25rem; }
+    .admin-kicker {
+      margin: 0 0 0.4rem;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .admin-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+    .admin-subtitle {
+      margin: 0.75rem 0 0;
+      max-width: 42rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .card {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.025)),
+        var(--panel);
+      border: 1px solid var(--bd);
+      border-radius: 1.35rem;
+      padding: 1.35rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 18px 60px rgba(0,0,0,0.2);
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .card h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+    .card p { color: var(--muted); }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .field-grid .wide { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.13em; color: var(--muted); margin-bottom: 0.38rem; }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.72rem 0.85rem;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: #070D1C;
+      color: var(--ink);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: rgba(245,158,11,0.7);
+      box-shadow: 0 0 0 3px rgba(245,158,11,0.14);
+    }
+    textarea { min-height: 5rem; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 0.85rem;
+      padding: 0.78rem 1rem;
+      font-weight: 850;
+      background: var(--primary);
+      color: #fff;
+    }
+    button.secondary { background: #334155; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.85rem; }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .action-btn {
+      min-height: 6.25rem;
+      padding: 1rem;
+      text-align: left;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--panel-strong);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .action-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245,158,11,0.65);
+      background: #26344d;
+    }
+    .action-btn.primary {
+      color: #07101f;
+      background: linear-gradient(135deg, #F59E0B, #FDE68A);
+      border-color: rgba(253,230,138,0.75);
+    }
+    .action-btn.danger {
+      background: rgba(239,68,68,0.16);
+      border-color: rgba(239,68,68,0.34);
+    }
+    .action-btn span {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.15;
+    }
+    .action-btn small {
+      display: block;
+      margin-top: 0.45rem;
+      color: rgba(255,255,255,0.62);
+      font-weight: 650;
+      line-height: 1.35;
+    }
+    .action-btn.primary small { color: rgba(7,16,31,0.72); }
+    .compact-btn {
+      min-height: auto;
+      border-radius: 0.8rem;
+      padding: 0.72rem 0.95rem;
+    }
+    .err { color: var(--warn); font-size: 0.85rem; margin-top: 0.5rem; }
+    .ok { color: var(--good); font-size: 0.85rem; margin-top: 0.5rem; }
+    pre {
+      font-size: 0.78rem;
+      overflow: auto;
+      background: #070D1C;
+      padding: 0.9rem;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #dbeafe;
+    }
+    .gate-hint { margin-top: 0; color: #94a3b8; font-size: 0.9rem; line-height: 1.45; }
+    .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 0.35rem 0.65rem;
+      background: rgba(255,255,255,0.045);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 750;
+    }
+    .leaderboard-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .admin-x-list {
+      display: grid;
+      gap: 0.55rem;
+      max-height: 31rem;
+      overflow: auto;
+      padding-right: 0.15rem;
+    }
+    .admin-x-empty {
+      color: var(--muted);
+      border: 1px dashed rgba(255,255,255,0.16);
+      border-radius: 1rem;
+      padding: 0.9rem;
+      font-size: 0.9rem;
+    }
+    .admin-x-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      background: rgba(7,13,28,0.7);
+      padding: 0.7rem;
+    }
+    .admin-x-rank {
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 0.8rem;
+      background: rgba(245,158,11,0.18);
+      color: #fde68a;
+      font-weight: 900;
+    }
+    .admin-x-handle {
+      min-width: 0;
+      color: #fff;
+      font-weight: 900;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .admin-x-metrics {
+      margin-top: 0.15rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .admin-x-row .compact-btn {
+      white-space: nowrap;
+      background: rgba(239,68,68,0.18);
+      border: 1px solid rgba(239,68,68,0.36);
+    }
+    .token-list {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+    .token-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      background: rgba(7,13,28,0.7);
+      padding: 0.75rem;
+    }
+    .token-symbol {
+      color: #fff;
+      font-weight: 900;
+    }
+    .token-meta {
+      margin-top: 0.2rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      word-break: break-all;
+    }
+    .token-row .compact-btn {
+      background: rgba(239,68,68,0.18);
+      border: 1px solid rgba(239,68,68,0.36);
+    }
+    details.raw-status summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 750;
+    }
+    @media (max-width: 720px) {
+      .action-grid,
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+      .admin-x-row {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .admin-x-row .compact-btn {
+        grid-column: 1 / -1;
+      }
+      .token-row {
+        grid-template-columns: 1fr;
+      }
+      main { padding-top: 8.5rem; }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#4F46E5] selection:text-white overflow-x-hidden relative min-h-screen w-full">
+      <script src="./js/site-nav.js"></script>
+
+  <main>
+    <div class="admin-hero">
+      <p class="admin-kicker">Owner Console</p>
+      <h1 class="admin-title">Admin Ops</h1>
+      <p class="admin-subtitle">
+        Run the X mention scanner, set quality gates, and blacklist cheaters. Access requires an allowlisted wallet and the admin password.
+      </p>
+    </div>
+
+    <div id="panel-login" class="card">
+      <p id="admin-gate-hint" class="gate-hint">Connect with the shared wallet control in the site nav.</p>
+      <label id="admin-password-label" for="admin-password" style="display:none">Admin password</label>
+      <input id="admin-password" type="password" autocomplete="current-password" placeholder="" style="display:none">
+      <div class="row-actions" style="margin-top:1rem;">
+        <button type="button" id="btn-signin">Sign in</button>
+      </div>
+      <div id="login-msg"></div>
+    </div>
+
+    <div id="panel-app" style="display:none">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <p class="admin-kicker">Scanner</p>
+            <h2>X Mention Scanner</h2>
+            <p style="margin:0.4rem 0 0;font-size:0.9rem;line-height:1.55;">
+              Pull recent X mentions and credit only accounts that pass the quality gate below.
+            </p>
+          </div>
+          <span class="pill" id="scanner-mode">Manual run</span>
+        </div>
+        <div class="action-grid">
+          <button type="button" id="btn-run-indexer" class="action-btn primary">
+            <span>Run Recent Search</span>
+            <small>Scan X now, apply filters, and credit valid shoutouts.</small>
+          </button>
+          <button type="button" id="btn-run-verifier" class="action-btn">
+            <span>Audit Top Tweets</span>
+            <small>Re-check credited top tweets and penalize deleted/unavailable posts.</small>
+          </button>
+        </div>
+        <pre id="job-out" style="margin-top:0.9rem;display:none"></pre>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <p class="admin-kicker">Eco Bot</p>
+            <h2>Tracked Tokens</h2>
+            <p style="margin:0.4rem 0 0;font-size:0.9rem;line-height:1.55;">
+              Add Printr ecosystem tokens for buy alerts and 6h mover posts. Pool accounts are optional but make buy detection stricter.
+            </p>
+          </div>
+          <span class="pill" id="eco-bot-status">Not loaded</span>
+        </div>
+        <div class="field-grid">
+          <div class="wide">
+            <label for="eco-min-buy">Buy alert threshold USD</label>
+            <input id="eco-min-buy" type="number" min="1" step="1" value="500">
+          </div>
+          <div>
+            <label for="eco-symbol">Symbol</label>
+            <input id="eco-symbol" type="text" autocomplete="off" placeholder="PRINTRN">
+          </div>
+          <div>
+            <label for="eco-cashtag">Cashtag</label>
+            <input id="eco-cashtag" type="text" autocomplete="off" placeholder="$PRINTRN">
+          </div>
+          <div class="wide">
+            <label for="eco-mint">Token mint</label>
+            <input id="eco-mint" type="text" autocomplete="off" placeholder="Solana mint address">
+          </div>
+          <div>
+            <label for="eco-name">Name</label>
+            <input id="eco-name" type="text" autocomplete="off" placeholder="Optional display name">
+          </div>
+          <div>
+            <label for="eco-chain">Chain id</label>
+            <input id="eco-chain" type="text" autocomplete="off" value="solana">
+          </div>
+          <div class="wide">
+            <label for="eco-pair-url">DexScreener pair URL</label>
+            <input id="eco-pair-url" type="url" autocomplete="off" placeholder="Optional">
+          </div>
+          <div class="wide">
+            <label for="eco-pools">Pool accounts</label>
+            <textarea id="eco-pools" placeholder="Optional. One pool/vault account per line."></textarea>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="btn-save-eco-settings" class="compact-btn secondary">Save Buy Threshold</button>
+          <button type="button" id="btn-save-token" class="compact-btn">Add / Update Token</button>
+          <button type="button" id="btn-refresh-tokens" class="compact-btn secondary">Refresh Tokens</button>
+          <button type="button" id="btn-sync-helius" class="compact-btn secondary">Sync Helius Webhook</button>
+          <button type="button" id="btn-run-gainers" class="compact-btn secondary">Post 6h Movers</button>
+        </div>
+        <div id="eco-token-msg"></div>
+        <div id="eco-token-list" class="token-list" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <p class="admin-kicker">Quality Gate</p>
+            <h2>Scanner Filters</h2>
+            <p style="margin:0.4rem 0 0;font-size:0.9rem;line-height:1.55;">
+              Defaults: minimum 5 author tweets and 21 followers. Tighten these before running the scanner if spam starts slipping through.
+            </p>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div>
+            <label for="f-min-tweets">Min author tweets</label>
+            <input id="f-min-tweets" type="number" min="0" step="1" value="5">
+          </div>
+          <div>
+            <label for="f-min-followers">Min author followers</label>
+            <input id="f-min-followers" type="number" min="0" step="1" value="21">
+          </div>
+          <div class="wide">
+            <label for="f-query">Search query</label>
+            <textarea id="f-query"></textarea>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="btn-save" class="compact-btn">Save Filters</button>
+        </div>
+        <div id="save-msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <p class="admin-kicker">Moderation</p>
+            <h2>Blacklist X Handles</h2>
+            <p style="margin:0.4rem 0 0;font-size:0.9rem;line-height:1.55;">
+              Pick from the live ranked list. Blacklisted handles are excluded from scoring, and everyone below slides up.
+            </p>
+          </div>
+        </div>
+        <div class="leaderboard-tools">
+          <button type="button" id="btn-refresh-x-list" class="compact-btn secondary">Refresh Current Leaderboard</button>
+          <span class="pill" id="x-list-status">Not loaded</span>
+        </div>
+        <div id="admin-x-leaderboard" class="admin-x-list" aria-live="polite"></div>
+        <div style="height:1px;background:var(--line);margin:1.2rem 0;"></div>
+        <p style="margin:0 0 0.8rem;font-size:0.9rem;line-height:1.55;">
+          Manual handle controls are here for corrections. For cheaters, prefer the ranked list above.
+        </p>
+        <div class="field-grid">
+          <div>
+            <label for="mod-handle">X handle</label>
+            <input id="mod-handle" type="text" autocomplete="off" placeholder="username without @">
+          </div>
+          <div>
+            <label for="mod-note">Reason</label>
+            <input id="mod-note" type="text" autocomplete="off" placeholder="bot, cheater, spam ring...">
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="mod-ban" class="compact-btn action-btn danger">Blacklist Handle</button>
+          <button type="button" class="compact-btn secondary" id="mod-unban">Remove From Blacklist</button>
+        </div>
+        <div style="height:1px;background:var(--line);margin:1.2rem 0;"></div>
+        <label for="mod-tweet-id">Single tweet id</label>
+        <input id="mod-tweet-id" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1844...">
+        <div class="row-actions">
+          <button type="button" class="compact-btn secondary" id="mod-reject">Ignore Tweet</button>
+          <button type="button" class="compact-btn secondary" id="mod-delete">Delete Tweet Row</button>
+        </div>
+        <div id="mod-msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="status-line">
+          <span>Signed in as</span>
+          <code id="who" style="word-break:break-all;color:#fff;"></code>
+          <button type="button" class="secondary compact-btn" id="btn-logout" style="display:none">Log out</button>
+        </div>
+        <details class="raw-status" style="margin-top:1rem;">
+          <summary>Raw status</summary>
+          <pre id="status-pre" style="margin-top:0.75rem;"></pre>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import "./js/wallet.js";
+    import "./js/vault-nav.js";
+    import "./js/admin-dash-nav.js";
+
+    function attachHeaderWallet() {
+      const tryAttach = () => {
+        const btn = document.getElementById("nav-connect-wallet");
+        if (btn && window.printrn?.wallet?.attach) {
+          window.printrn.wallet.attach(btn);
+          const mobile = document.getElementById("mobile-connect-wallet");
+          if (mobile) window.printrn.wallet.attach(mobile);
+          return;
+        }
+        requestAnimationFrame(tryAttach);
+      };
+      tryAttach();
+    }
+    attachHeaderWallet();
+
+    const BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    function bs58Encode(bytes) {
+      let zeros = 0;
+      while (zeros < bytes.length && bytes[zeros] === 0) zeros++;
+      const digits = [];
+      for (let i = zeros; i < bytes.length; i++) {
+        let carry = bytes[i];
+        for (let j = 0; j < digits.length; j++) {
+          carry += digits[j] << 8;
+          digits[j] = carry % 58;
+          carry = (carry / 58) | 0;
+        }
+        while (carry) {
+          digits.push(carry % 58);
+          carry = (carry / 58) | 0;
+        }
+      }
+      let out = "";
+      for (let i = 0; i < zeros; i++) out += "1";
+      for (let i = digits.length - 1; i >= 0; i--) out += BASE58_ALPHABET[digits[i]];
+      return out;
+    }
+
+    const apiBase = (typeof window !== "undefined" &&
+      String(window.__PRINTRN_API_ORIGIN__ || "").trim().replace(/\/$/, "")) || "";
+
+    function api(path) {
+      return apiBase ? `${apiBase}${path}` : path;
+    }
+
+    const el = (id) => document.getElementById(id);
+
+    function setMsg(id, text, ok) {
+      const n = el(id);
+      if (!n) return;
+      n.textContent = text || "";
+      n.className = ok ? "ok" : "err";
+    }
+
+    function setPasswordGate(required) {
+      const pass = el("admin-password");
+      const label = el("admin-password-label");
+      if (!pass || !label) return;
+      pass.required = Boolean(required);
+      pass.style.display = required ? "block" : "none";
+      label.style.display = required ? "block" : "none";
+      if (!required) pass.value = "";
+      label.textContent = "Admin password";
+    }
+
+    async function syncAdminGate() {
+      const hint = el("admin-gate-hint");
+      const pass = el("admin-password");
+      const panel = el("panel-login");
+      const label = el("admin-password-label");
+      if (!hint || !pass || !panel || panel.style.display === "none") return;
+
+      const adapter = window.printrn?.wallet?.current?.();
+      const wallet = String(adapter?.address || "").trim();
+      if (!wallet) {
+        hint.textContent =
+          "Use the shared wallet button in the nav to connect (same as Home / Office / Leaderboard).";
+        setPasswordGate(false);
+        return;
+      }
+      try {
+        const res = await fetch(
+          api(`/api/admin-dash/wallet-eligible?wallet=${encodeURIComponent(wallet)}`),
+          { cache: "no-store" },
+        );
+        const data = await res.json().catch(() => ({}));
+        if (!data.configured) {
+          hint.textContent = "Admin dashboard is not configured on this server.";
+          setPasswordGate(false);
+          return;
+        }
+        if (!data.eligible) {
+          hint.textContent = "This wallet is not on the admin allowlist.";
+          setPasswordGate(false);
+          return;
+        }
+        setPasswordGate(true);
+        hint.textContent = "Allowlisted wallet connected. Enter the admin password, then Sign in.";
+      } catch {
+        hint.textContent = "Could not reach the server to verify allowlist.";
+        setPasswordGate(false);
+      }
+    }
+
+    async function refreshSession() {
+      const res = await fetch(api("/api/admin-dash/me"), { credentials: "include", cache: "no-store" });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.wallet) {
+        el("panel-login").style.display = "none";
+        el("panel-app").style.display = "block";
+        el("btn-logout").style.display = "inline-block";
+        el("who").textContent = data.wallet;
+        await loadSettings();
+        await loadEcoTokens();
+        await loadAdminXLeaderboard();
+        return true;
+      }
+      el("panel-login").style.display = "block";
+      el("panel-app").style.display = "none";
+      el("btn-logout").style.display = "none";
+      await syncAdminGate();
+      return false;
+    }
+
+    async function loadSettings() {
+      const res = await fetch(api("/api/admin-dash/settings"), { credentials: "include", cache: "no-store" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        el("status-pre").textContent = JSON.stringify(data, null, 2);
+        return;
+      }
+      const eff = data.effective || {};
+      el("f-min-tweets").value = String(eff.minAuthorTweetCount ?? 5);
+      el("f-min-followers").value = String(eff.minAuthorFollowers ?? 21);
+      el("f-query").value = String(eff.searchQuery ?? "");
+      el("status-pre").textContent = JSON.stringify(data, null, 2);
+      const mode = el("scanner-mode");
+      if (mode && data.indexer) {
+        mode.textContent = data.indexer.autoSchedule ? "Auto schedule on" : "Manual run";
+      }
+      const ecoStatus = el("eco-bot-status");
+      if (ecoStatus && data.ecoBot) {
+        if (el("eco-min-buy")) {
+          el("eco-min-buy").value = String(data.ecoBot.minBuyUsd ?? 500);
+        }
+        ecoStatus.textContent = data.ecoBot.canPostToX
+          ? `${data.ecoBot.tokenCount || 0} tokens · posting on`
+          : `${data.ecoBot.tokenCount || 0} tokens · posting off`;
+      }
+    }
+
+    function tokenPoolsFromTextarea() {
+      return el("eco-pools").value
+        .split(/[\n,]+/)
+        .map((v) => v.trim())
+        .filter(Boolean);
+    }
+
+    function fillEcoTokenForm(token) {
+      el("eco-symbol").value = token.symbol || "";
+      el("eco-cashtag").value = token.cashtag || (token.symbol ? `$${token.symbol}` : "");
+      el("eco-mint").value = token.mint || "";
+      el("eco-name").value = token.name || "";
+      el("eco-chain").value = token.chainId || "solana";
+      el("eco-pair-url").value = token.pairUrl || "";
+      el("eco-pools").value = Array.isArray(token.poolAccounts)
+        ? token.poolAccounts.join("\n")
+        : "";
+    }
+
+    function clearEcoTokenForm() {
+      fillEcoTokenForm({ chainId: "solana" });
+    }
+
+    async function loadEcoTokens() {
+      const list = el("eco-token-list");
+      const status = el("eco-bot-status");
+      if (!list || !status) return;
+      list.textContent = "";
+      status.textContent = "Loading...";
+      try {
+        const res = await fetch(api("/api/admin-dash/x-eco-bot/tokens"), {
+          credentials: "include",
+          cache: "no-store",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "token load failed");
+        const tokens = Array.isArray(data.tokens) ? data.tokens : [];
+        const bot = data.status || {};
+        if (el("eco-min-buy")) {
+          el("eco-min-buy").value = String(bot.minBuyUsd ?? 500);
+        }
+        status.textContent = bot.canPostToX
+          ? `${tokens.length} tokens · posting on`
+          : `${tokens.length} tokens · posting off`;
+        if (!tokens.length) {
+          const empty = document.createElement("div");
+          empty.className = "admin-x-empty";
+          empty.textContent = "No tracked tokens yet.";
+          list.appendChild(empty);
+          return;
+        }
+        for (const token of tokens) {
+          const row = document.createElement("div");
+          row.className = "token-row";
+
+          const info = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "token-symbol";
+          title.textContent = `${token.cashtag || `$${token.symbol}`} · ${token.name || token.symbol}`;
+          const meta = document.createElement("div");
+          meta.className = "token-meta";
+          const pools = Array.isArray(token.poolAccounts) && token.poolAccounts.length
+            ? ` · pools ${token.poolAccounts.length}`
+            : "";
+          meta.textContent = `${token.chainId || "solana"} · ${token.mint}${pools}`;
+          info.append(title, meta);
+
+          const actions = document.createElement("div");
+          actions.className = "row-actions";
+          actions.style.marginTop = "0";
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "compact-btn secondary";
+          edit.textContent = "Edit";
+          edit.addEventListener("click", () => fillEcoTokenForm(token));
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "compact-btn";
+          remove.textContent = "Remove";
+          remove.addEventListener("click", async () => {
+            remove.disabled = true;
+            try {
+              await deleteEcoToken(token.mint);
+            } finally {
+              remove.disabled = false;
+            }
+          });
+          actions.append(edit, remove);
+
+          row.append(info, actions);
+          list.appendChild(row);
+        }
+      } catch (e) {
+        status.textContent = "Load failed";
+        const err = document.createElement("div");
+        err.className = "admin-x-empty";
+        err.textContent = e.message || String(e);
+        list.appendChild(err);
+      }
+    }
+
+    async function saveEcoToken() {
+      setMsg("eco-token-msg", "");
+      const body = {
+        symbol: el("eco-symbol").value.trim(),
+        cashtag: el("eco-cashtag").value.trim(),
+        mint: el("eco-mint").value.trim(),
+        name: el("eco-name").value.trim(),
+        chainId: el("eco-chain").value.trim() || "solana",
+        pairUrl: el("eco-pair-url").value.trim(),
+        poolAccounts: tokenPoolsFromTextarea(),
+      };
+      if (!body.symbol || !body.mint) {
+        setMsg("eco-token-msg", "Symbol and mint are required.", false);
+        return;
+      }
+      try {
+        const res = await fetch(api("/api/admin-dash/x-eco-bot/tokens"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "token save failed");
+        setMsg("eco-token-msg", "Token saved.", true);
+        clearEcoTokenForm();
+        await loadEcoTokens();
+        await loadSettings();
+      } catch (e) {
+        setMsg("eco-token-msg", e.message || String(e), false);
+      }
+    }
+
+    async function saveEcoSettings() {
+      setMsg("eco-token-msg", "");
+      const minBuyUsd = Math.floor(Number(el("eco-min-buy").value));
+      if (!Number.isFinite(minBuyUsd) || minBuyUsd < 1) {
+        setMsg("eco-token-msg", "Enter a buy threshold of at least $1.", false);
+        return;
+      }
+      try {
+        const res = await fetch(api("/api/admin-dash/x-eco-bot/settings"), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ minBuyUsd }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "settings save failed");
+        setMsg("eco-token-msg", `Buy alert threshold saved at $${minBuyUsd}.`, true);
+        await loadEcoTokens();
+        await loadSettings();
+      } catch (e) {
+        setMsg("eco-token-msg", e.message || String(e), false);
+      }
+    }
+
+    async function syncHeliusWebhook() {
+      setMsg("eco-token-msg", "");
+      try {
+        const res = await fetch(api("/api/admin-dash/x-eco-bot/helius/sync"), {
+          method: "POST",
+          credentials: "include",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Helius sync failed");
+        setMsg(
+          "eco-token-msg",
+          `Helius webhook ${data.action}: ${data.accountCount} watched accounts.`,
+          true,
+        );
+        await loadEcoTokens();
+      } catch (e) {
+        setMsg("eco-token-msg", e.message || String(e), false);
+      }
+    }
+
+    async function deleteEcoToken(mint) {
+      setMsg("eco-token-msg", "");
+      try {
+        const res = await fetch(api(`/api/admin-dash/x-eco-bot/tokens/${encodeURIComponent(mint)}`), {
+          method: "DELETE",
+          credentials: "include",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "token remove failed");
+        setMsg("eco-token-msg", "Token removed.", true);
+        await loadEcoTokens();
+        await loadSettings();
+      } catch (e) {
+        setMsg("eco-token-msg", e.message || String(e), false);
+      }
+    }
+
+    function fmtInt(value) {
+      return new Intl.NumberFormat("en-US").format(Number(value) || 0);
+    }
+
+    async function blacklistLeaderboardHandle(handle) {
+      const clean = String(handle || "").replace(/^@+/, "").trim();
+      if (!clean) return;
+      el("mod-handle").value = clean;
+      if (!el("mod-note").value.trim()) {
+        el("mod-note").value = "blacklisted from ranked admin leaderboard";
+      }
+      const ok = await postMod("/api/admin-dash/x-mentions/disqualify", {
+        handle: clean,
+        disqualified: true,
+        note: el("mod-note").value.trim() || undefined,
+      });
+      return ok;
+    }
+
+    async function loadAdminXLeaderboard() {
+      const list = el("admin-x-leaderboard");
+      const status = el("x-list-status");
+      if (!list || !status) return;
+      status.textContent = "Loading...";
+      list.textContent = "";
+      try {
+        const res = await fetch(api("/api/admin-dash/x-leaderboard?limit=100"), {
+          credentials: "include",
+          cache: "no-store",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "leaderboard load failed");
+        const rows = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+        status.textContent = rows.length
+          ? `${fmtInt(rows.length)} active handles`
+          : "No active handles";
+        if (!rows.length) {
+          const empty = document.createElement("div");
+          empty.className = "admin-x-empty";
+          empty.textContent = "No active X leaderboard rows yet. Run Recent Search to scan X.";
+          list.appendChild(empty);
+          return;
+        }
+        for (const row of rows) {
+          const item = document.createElement("div");
+          item.className = "admin-x-row";
+
+          const rank = document.createElement("div");
+          rank.className = "admin-x-rank";
+          rank.textContent = String(row.rank ?? "");
+
+          const meta = document.createElement("div");
+          const handle = document.createElement("div");
+          handle.className = "admin-x-handle";
+          handle.textContent = row.handle || `@${row.handleLower || ""}`;
+          const metrics = document.createElement("div");
+          metrics.className = "admin-x-metrics";
+          metrics.textContent = `${fmtInt(row.points)} points · ${fmtInt(row.mentions)} credited posts`;
+          meta.append(handle, metrics);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "compact-btn";
+          btn.textContent = "Blacklist";
+          btn.addEventListener("click", async () => {
+            btn.disabled = true;
+            try {
+              await blacklistLeaderboardHandle(row.handleLower || row.handle);
+            } finally {
+              btn.disabled = false;
+            }
+          });
+
+          item.append(rank, meta, btn);
+          list.appendChild(item);
+        }
+      } catch (e) {
+        status.textContent = "Load failed";
+        const err = document.createElement("div");
+        err.className = "admin-x-empty";
+        err.textContent = e.message || String(e);
+        list.appendChild(err);
+      }
+    }
+
+    el("btn-signin").addEventListener("click", async () => {
+      setMsg("login-msg", "");
+      const adapter = window.printrn?.wallet?.current?.();
+      const wallet = String(adapter?.address || "").trim();
+      if (!adapter?.signMessage) {
+        setMsg("login-msg", "Connect a wallet in the header first.", false);
+        return;
+      }
+      const passwordRaw = el("admin-password").value;
+      if (!passwordRaw.trim()) {
+        setMsg("login-msg", "Admin password is required for this server.", false);
+        return;
+      }
+      try {
+        const nonceRes = await fetch(api("/api/auth/nonce"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ wallet }),
+        });
+        const nonceData = await nonceRes.json();
+        if (!nonceRes.ok) throw new Error(nonceData.error || "nonce failed");
+
+        const messageBytes = new TextEncoder().encode(nonceData.message);
+        const signResult = await adapter.signMessage(messageBytes);
+        const signature = signResult.signature ?? signResult;
+        const signatureBase58 = bs58Encode(signature);
+
+        const sessionRes = await fetch(api("/api/admin-dash/session"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            wallet,
+            nonce: nonceData.nonce,
+            expiresAt: nonceData.expiresAt,
+            signature: signatureBase58,
+            password: passwordRaw,
+          }),
+        });
+        const sessionData = await sessionRes.json().catch(() => ({}));
+        if (!sessionRes.ok) throw new Error(sessionData.error || "sign-in failed");
+        setMsg("login-msg", "Signed in.", true);
+        await refreshSession();
+        if (window.printrn?.syncAdminDashNav) window.printrn.syncAdminDashNav();
+      } catch (e) {
+        setMsg("login-msg", e.message || String(e), false);
+      }
+    });
+
+    el("btn-save").addEventListener("click", async () => {
+      setMsg("save-msg", "");
+      try {
+        const body = {
+          minAuthorTweetCount: Number(el("f-min-tweets").value),
+          minAuthorFollowers: Number(el("f-min-followers").value),
+          searchQuery: el("f-query").value.trim(),
+        };
+        const res = await fetch(api("/api/admin-dash/settings"), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "save failed");
+        setMsg("save-msg", "Saved.", true);
+        await loadSettings();
+        await loadAdminXLeaderboard();
+      } catch (e) {
+        setMsg("save-msg", e.message || String(e), false);
+      }
+    });
+
+    async function runJob(path) {
+      const pre = el("job-out");
+      pre.style.display = "block";
+      pre.textContent = "…";
+      const res = await fetch(api(path), { method: "POST", credentials: "include" });
+      const data = await res.json().catch(() => ({}));
+      pre.textContent = JSON.stringify(data, null, 2);
+      if (res.ok) {
+        await loadSettings();
+        await loadAdminXLeaderboard();
+      }
+    }
+
+    el("btn-run-indexer").addEventListener("click", () => runJob("/api/admin-dash/x-mention-indexer/run"));
+    el("btn-run-verifier").addEventListener("click", () => runJob("/api/admin-dash/x-top-tweet-verifier/run"));
+    el("btn-run-gainers").addEventListener("click", () => runJob("/api/admin-dash/x-eco-bot/gainers/run"));
+    el("btn-refresh-x-list").addEventListener("click", () => loadAdminXLeaderboard());
+    el("btn-refresh-tokens").addEventListener("click", () => loadEcoTokens());
+    el("btn-save-token").addEventListener("click", () => saveEcoToken());
+    el("btn-save-eco-settings").addEventListener("click", () => saveEcoSettings());
+    el("btn-sync-helius").addEventListener("click", () => syncHeliusWebhook());
+
+    async function postMod(path, body) {
+      setMsg("mod-msg", "");
+      try {
+        const res = await fetch(api(path), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "request failed");
+        setMsg("mod-msg", JSON.stringify(data), true);
+        await loadSettings();
+        await loadAdminXLeaderboard();
+        return true;
+      } catch (e) {
+        setMsg("mod-msg", e.message || String(e), false);
+        return false;
+      }
+    }
+
+    el("mod-ban").addEventListener("click", () => {
+      const handle = el("mod-handle").value.trim();
+      if (!handle) return setMsg("mod-msg", "Enter a handle", false);
+      void postMod("/api/admin-dash/x-mentions/disqualify", {
+        handle,
+        disqualified: true,
+        note: el("mod-note").value.trim() || undefined,
+      });
+    });
+    el("mod-unban").addEventListener("click", () => {
+      const handle = el("mod-handle").value.trim();
+      if (!handle) return setMsg("mod-msg", "Enter a handle", false);
+      void postMod("/api/admin-dash/x-mentions/disqualify", {
+        handle,
+        disqualified: false,
+        note: el("mod-note").value.trim() || undefined,
+      });
+    });
+    el("mod-reject").addEventListener("click", () => {
+      const tweetId = el("mod-tweet-id").value.trim();
+      if (!tweetId) return setMsg("mod-msg", "Enter tweet id", false);
+      void postMod("/api/admin-dash/x-mentions/moderate", { tweetId, action: "reject" });
+    });
+    el("mod-delete").addEventListener("click", () => {
+      const tweetId = el("mod-tweet-id").value.trim();
+      if (!tweetId) return setMsg("mod-msg", "Enter tweet id", false);
+      void postMod("/api/admin-dash/x-mentions/moderate", { tweetId, action: "delete" });
+    });
+
+    el("btn-logout").addEventListener("click", async () => {
+      await fetch(api("/api/admin-dash/logout"), { method: "POST", credentials: "include" });
+      if (window.printrn?.syncAdminDashNav) window.printrn.syncAdminDashNav();
+      await refreshSession();
+    });
+
+    window.printrn?.wallet?.onChange?.(() => {
+      void syncAdminGate();
+    });
+
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const mobileClose = document.getElementById("mobile-menu-close");
+    mobileBtn?.addEventListener("click", () => {
+      mobileMenu.classList.remove("hidden");
+      mobileMenu.classList.add("flex");
+      requestAnimationFrame(() => mobileMenu.classList.remove("opacity-0"));
+    });
+    mobileClose?.addEventListener("click", () => {
+      mobileMenu.classList.add("opacity-0");
+      setTimeout(() => {
+        mobileMenu.classList.add("hidden");
+        mobileMenu.classList.remove("flex");
+      }, 200);
+    });
+    mobileMenu?.querySelectorAll("a.mobile-nav-link").forEach((a) => {
+      a.addEventListener("click", () => mobileClose?.click());
+    });
+
+    void refreshSession();
+  </script>
+</body>
+</html>

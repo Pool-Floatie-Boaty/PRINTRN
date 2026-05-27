@@ -1,0 +1,14 @@
+# Optional overrides for scripts/devnet-wsl/*.sh (copy to CONFIG to customize).
+#
+# Defaults (no CONFIG needed):
+#   PRINTRN_API_DIR = <repo>/api   (repo = parent of scripts/)
+#   PRINTRN_HEALTH_URL = http://127.0.0.1:3001/api/health
+#
+# When you later deploy the same .env to a server, copy keys/server paths there
+# yourself — these scripts only touch your local clone.
+
+# PRINTRN_API_DIR="/home/you/projects/PrintrTrn/api"
+# PRINTRN_HEALTH_URL="http://127.0.0.1:3001/api/health"
+
+# For ./06-helius-get-asset.sh only (do not commit real keys).
+# HELIUS_API_KEY="paste-helius-key-here"

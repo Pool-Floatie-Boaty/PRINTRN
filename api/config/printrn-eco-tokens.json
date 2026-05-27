@@ -1,0 +1,36 @@
+{
+  "tokens": [
+    {
+      "symbol": "PRINTRN",
+      "name": "PRINTRN",
+      "mint": "J5shYr3Gnxu4VzsVmEV6f5v9pMYGg42U5kURAtxNbrrr",
+      "chainId": "solana",
+      "cashtag": "$PRINTRN"
+    },
+    {
+      "symbol": "OOO",
+      "name": "Ooo",
+      "mint": "G6mNZN8o16QBcTqfuEx6FzjiWa94B1XWhfyDxjDibrrr",
+      "chainId": "solana",
+      "cashtag": "$OOO",
+      "pairUrl": "https://dexscreener.com/solana/bbmux7b7sbjvxqtv3pkaospnv9nzq7zxffh4fmdtxc3w"
+    },
+    {
+      "symbol": "FATCHOI",
+      "name": "fat choi",
+      "mint": "57dYAUq7Y4hiCSdAB7iBDg4gcYFq7HeUaEs3XnNkbrrr",
+      "chainId": "solana",
+      "cashtag": "$FATCHOI",
+      "pairUrl": "https://dexscreener.com/solana/dbc5hnaa9vatxyiyt5vg4ppfvxlxm17wbucabfjfp8wi"
+    },
+    {
+      "symbol": "KET",
+      "name": "ket",
+      "mint": "71vDdeajwpXGnj98kBvDZmVuuAYSPYiPbdeU5xGfbrrr",
+      "chainId": "solana",
+      "cashtag": "$KET",
+      "xHandle": "Ketcto2",
+      "pairUrl": "https://dexscreener.com/solana/2rhwgxgplwcc9ggeakzjjpxpynmoheljllrydgs5fzpo"
+    }
+  ]
+}

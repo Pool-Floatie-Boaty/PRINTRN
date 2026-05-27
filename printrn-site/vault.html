@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PRINTRN | Vault</title>
+    <link rel="icon" type="image/png" href="./PRINTRN _ The Print Intern_files/print.jpg">
+    <link rel="apple-touch-icon" href="./PRINTRN _ The Print Intern_files/print.jpg">
+    <script src="./PRINTRN _ The Print Intern_files/saved_resource"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=Bungee&family=JetBrains+Mono:wght@400;700&display=swap">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --accent: #F59E0B;
+            --dark: #0F172A;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: white;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-meme { font-family: 'Bungee', cursive; }
+        .bg-meme-gradient { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .bg-dark { background-color: #0D0D0D !important; }
+
+        .vault-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.25rem;
+        }
+        .vault-tab {
+            font-family: 'Bungee', cursive;
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            padding: 10px 16px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.85);
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+        }
+        .vault-tab:hover:not(:disabled) {
+            border-color: rgba(79,70,229,0.5);
+            background: rgba(79,70,229,0.12);
+        }
+        .vault-tab.is-active {
+            border-color: rgba(79,70,229,0.85);
+            background: rgba(79,70,229,0.22);
+            color: #fff;
+        }
+        .vault-tab.is-locked {
+            opacity: 0.45;
+        }
+        .vault-panel {
+            display: none;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(0,0,0,0.25);
+            padding: 1.75rem;
+            min-height: 220px;
+        }
+        .vault-panel.is-visible { display: block; }
+    </style>
+</head>
+
+<body class="selection:bg-[#4F46E5] selection:text-white overflow-x-hidden relative min-h-screen w-full">
+        <script src="./js/site-nav.js"></script>
+
+
+    <section class="pt-40 pb-16 relative overflow-hidden">
+        <div class="absolute -top-1/3 -right-1/4 w-[700px] h-[700px] bg-[#4F46E5]/15 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="container mx-auto px-4 relative z-10 max-w-4xl">
+            <div class="text-center mb-10">
+                <p class="text-xs font-bold uppercase tracking-[0.5em] text-[#4F46E5] mb-3">EMPLOYEE ONLY</p>
+                <h1 class="text-5xl md:text-7xl font-meme mb-4 tracking-tighter">VAULT</h1>
+                <p class="text-white/60 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+                    Requires an Employee Badge <strong class="text-white">and</strong> live <strong class="text-white">Clearance Level 1</strong> or higher (same %‑of‑supply rules as The Office). Shelves inside still gate on levels 1–5.
+                </p>
+            </div>
+
+            <div id="gate-connect" class="glass rounded-3xl p-10 text-center border border-white/10 hidden">
+                <p class="text-white/70 mb-6">Connect a wallet to check badge access.</p>
+                <button type="button" id="cta-connect" class="bg-meme-gradient px-8 py-3 rounded-full font-meme text-sm shadow-xl hover:scale-105 transition-transform">
+                    CONNECT WALLET
+                </button>
+            </div>
+
+            <div id="gate-loading" class="glass rounded-3xl p-10 text-center border border-white/10">
+                <p class="text-white/50 font-bold uppercase tracking-widest text-sm">Checking access…</p>
+            </div>
+
+            <div id="gate-no-badge" class="glass rounded-3xl p-10 text-center border border-[#EF4444]/30 hidden">
+                <h2 class="font-meme text-2xl text-[#EF4444] mb-3">NO BADGE ON FILE</h2>
+                <p class="text-white/65 mb-6 text-sm leading-relaxed">
+                    This wallet does not have a minted PRINTRN Employee Badge in our records or in the configured collection on-chain.
+                </p>
+                <a href="office.html" class="inline-block bg-meme-gradient px-8 py-3 rounded-full font-meme text-sm shadow-xl hover:scale-105 transition-transform">GO TO OFFICE</a>
+            </div>
+
+            <div id="gate-clearance-low" class="glass rounded-3xl p-10 text-center border border-[#4F46E5]/30 hidden">
+                <h2 class="font-meme text-2xl text-[#4F46E5] mb-3">CLEARANCE TOO LOW</h2>
+                <p class="text-white/65 mb-2 text-sm leading-relaxed">
+                    Your badge is on file, but the Vault only opens at <strong class="text-white">Clearance Level 1</strong> or higher. Fired status or 0% clearance keeps the door shut.
+                </p>
+                <p class="text-white/45 text-xs mb-6">Raise wallet + staked $PRINTRN as a share of supply (same formula as your badge traits), then refresh.</p>
+                <a href="office.html" class="inline-block bg-meme-gradient px-8 py-3 rounded-full font-meme text-sm shadow-xl hover:scale-105 transition-transform">BACK TO OFFICE</a>
+            </div>
+
+            <div id="gate-error" class="glass rounded-3xl p-10 text-center border border-[#EF4444]/30 hidden">
+                <h2 class="font-meme text-2xl text-white mb-2">LOOKUP FAILED</h2>
+                <p id="gate-error-msg" class="text-white/60 text-sm"></p>
+            </div>
+
+            <div id="vault-inner" class="hidden">
+                <div id="vault-chat-host"></div>
+                <div class="glass rounded-3xl p-6 md:p-8 border border-white/10 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-white/40">Wallet</span>
+                            <p id="vault-wallet" class="font-mono text-white/90 break-all"></p>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-white/40">Clearance</span>
+                            <p id="vault-clearance-line" class="font-meme text-lg text-[#4F46E5]"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="vault-fired-note" class="hidden mb-6 rounded-2xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-5 py-4 text-sm text-white/80">
+                    Badge shows <strong class="text-[#EF4444]">FIRED</strong> (no qualifying $PRINTRN). Clearance shelves stay locked until holdings recover.
+                </div>
+
+                <h2 class="font-meme text-lg text-white/90 mb-3 tracking-wide">CLEARANCE SHELVES</h2>
+                <p class="text-white/45 text-xs uppercase tracking-widest mb-4">Each tab unlocks at that level or higher (1–5).</p>
+
+                <div class="vault-tabs" id="vault-tabs" role="tablist" aria-label="Clearance levels"></div>
+
+                <div id="vault-panels"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pt-12 pb-12 bg-dark border-t border-white/10 relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="border-t border-white/5 pt-8 text-center">
+                <p class="text-white/20 text-[10px] font-bold uppercase tracking-[0.5em]">© 2026 PRINTRN OFFICE OPERATIONS</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { mountVaultChat } from "./js/vault-chat.js";
+
+        let disposeVaultChat = null;
+
+        const MAX_CLEARANCE = 5;
+        const MIN_ENTER = 1;
+        const els = {
+            gateConnect: document.getElementById("gate-connect"),
+            gateLoading: document.getElementById("gate-loading"),
+            gateNoBadge: document.getElementById("gate-no-badge"),
+            gateClearanceLow: document.getElementById("gate-clearance-low"),
+            gateError: document.getElementById("gate-error"),
+            gateErrorMsg: document.getElementById("gate-error-msg"),
+            vaultInner: document.getElementById("vault-inner"),
+            vaultWallet: document.getElementById("vault-wallet"),
+            vaultClearanceLine: document.getElementById("vault-clearance-line"),
+            vaultFiredNote: document.getElementById("vault-fired-note"),
+            vaultTabs: document.getElementById("vault-tabs"),
+            vaultPanels: document.getElementById("vault-panels"),
+            ctaConnect: document.getElementById("cta-connect"),
+        };
+
+        function showGate(which) {
+            if (which !== "vaultInner") {
+                if (disposeVaultChat) {
+                    disposeVaultChat();
+                    disposeVaultChat = null;
+                }
+            }
+            ["gateConnect", "gateLoading", "gateNoBadge", "gateClearanceLow", "gateError", "vaultInner"].forEach((k) => {
+                els[k].classList.add("hidden");
+            });
+            els[which].classList.remove("hidden");
+        }
+
+        function roman(n) {
+            return ["", "I", "II", "III", "IV", "V"][n] || String(n);
+        }
+
+        function buildTabs(clearanceLevel, fired) {
+            els.vaultTabs.innerHTML = "";
+            els.vaultPanels.innerHTML = "";
+            let firstUnlocked = null;
+
+            for (let level = 1; level <= MAX_CLEARANCE; level++) {
+                const unlocked = !fired && clearanceLevel >= level;
+                const tab = document.createElement("button");
+                tab.type = "button";
+                tab.className = "vault-tab" + (unlocked ? "" : " is-locked");
+                tab.textContent = `LEVEL ${roman(level)}`;
+                tab.setAttribute("role", "tab");
+                tab.setAttribute("aria-selected", "false");
+                tab.dataset.level = String(level);
+                if (unlocked && firstUnlocked == null) firstUnlocked = level;
+                tab.addEventListener("click", () => selectTab(level));
+                els.vaultTabs.appendChild(tab);
+
+                const panel = document.createElement("div");
+                panel.className = "vault-panel";
+                panel.id = `vault-panel-${level}`;
+                panel.setAttribute("role", "tabpanel");
+                if (unlocked) {
+                    panel.innerHTML = `
+                        <h3 class="font-meme text-xl text-[#4F46E5] mb-2">Level ${roman(level)} — scaffold</h3>
+                        <p class="text-white/65 text-sm leading-relaxed">
+                            Drop your confidential links, embeds, or copy here. Server routes that serve real secrets should verify the wallet (signed auth) separately; this page only gates the UI using <code class="text-white/90">/api/vault/access</code>.
+                        </p>`;
+                } else {
+                    panel.innerHTML = `
+                        <h3 class="font-meme text-xl text-white/40 mb-2">Level ${roman(level)} — locked</h3>
+                        <p class="text-white/45 text-sm">Raise clearance on your badge (wallet + staked % of supply) to open this shelf.</p>`;
+                }
+                els.vaultPanels.appendChild(panel);
+            }
+
+            if (firstUnlocked != null) selectTab(firstUnlocked);
+            else selectTab(1);
+        }
+
+        function selectTab(level) {
+            els.vaultTabs.querySelectorAll(".vault-tab").forEach((btn) => {
+                const L = Number(btn.dataset.level);
+                const on = L === level;
+                btn.classList.toggle("is-active", on);
+                btn.setAttribute("aria-selected", on ? "true" : "false");
+            });
+            for (let L = 1; L <= MAX_CLEARANCE; L++) {
+                const p = document.getElementById(`vault-panel-${L}`);
+                if (!p) continue;
+                p.classList.toggle("is-visible", L === level);
+            }
+        }
+
+        async function refreshAccess() {
+            const adapter = window.printrn?.wallet?.current?.();
+            const addr = adapter?.address || "";
+            if (!addr) {
+                showGate("gateConnect");
+                return;
+            }
+            showGate("gateLoading");
+            try {
+                const res = await fetch("/api/vault/access?wallet=" + encodeURIComponent(addr), { cache: "no-store" });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    els.gateErrorMsg.textContent = data.error || res.statusText || "Request failed";
+                    showGate("gateError");
+                    return;
+                }
+                if (!data.hasBadge) {
+                    showGate("gateNoBadge");
+                    return;
+                }
+                const t = data.traits || {};
+                const fired = Boolean(t.fired);
+                const clearance = Number(t.clearanceLevel) || 0;
+                const canEnter = !fired && clearance >= MIN_ENTER;
+                if (!canEnter) {
+                    showGate("gateClearanceLow");
+                    return;
+                }
+                els.vaultWallet.textContent = addr;
+                els.vaultClearanceLine.textContent = `Clearance ${clearance} / ${MAX_CLEARANCE}`;
+                els.vaultFiredNote.classList.add("hidden");
+                buildTabs(clearance, fired);
+                const chatHost = document.getElementById("vault-chat-host");
+                if (disposeVaultChat) {
+                    disposeVaultChat();
+                    disposeVaultChat = null;
+                }
+                if (chatHost) {
+                    disposeVaultChat = mountVaultChat(chatHost, {
+                        wallet: addr,
+                        getClearance: () => clearance,
+                    });
+                }
+                showGate("vaultInner");
+            } catch (e) {
+                els.gateErrorMsg.textContent = (e && e.message) || "Network error";
+                showGate("gateError");
+            }
+        }
+
+        const wireConnectCta = () => {
+            if (!window.printrn?.wallet?.openPicker) return setTimeout(wireConnectCta, 50);
+            els.ctaConnect.addEventListener("click", () => window.printrn.wallet.openPicker());
+        };
+        wireConnectCta();
+
+        window.printrn.wallet.onChange?.(() => refreshAccess());
+        refreshAccess();
+
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileClose = document.getElementById("mobile-menu-close");
+        mobileBtn?.addEventListener("click", () => {
+            mobileMenu.classList.remove("hidden");
+            mobileMenu.classList.add("flex");
+            requestAnimationFrame(() => mobileMenu.classList.remove("opacity-0"));
+        });
+        mobileClose?.addEventListener("click", () => {
+            mobileMenu.classList.add("opacity-0");
+            setTimeout(() => {
+                mobileMenu.classList.add("hidden");
+                mobileMenu.classList.remove("flex");
+            }, 200);
+        });
+        mobileMenu?.querySelectorAll("a.mobile-nav-link").forEach((a) => {
+            a.addEventListener("click", () => mobileClose?.click());
+        });
+    </script>
+</body>
+</html>

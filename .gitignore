@@ -1,0 +1,8 @@
+api/.env
+api/.env.local
+api/deploy/.env.server-deploy
+api/data/*.sqlite
+scripts/devnet-wsl/CONFIG
+api/node_modules/
+api/dist/
+**/.DS_Store

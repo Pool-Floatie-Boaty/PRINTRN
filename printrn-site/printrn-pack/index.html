@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PRINTR Pack — Design Doc + Rip Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=Bungee&family=JetBrains+Mono:wght@400;700&display=swap" />
+<link rel="stylesheet" href="pack.css" />
+<style>
+  /* doc-specific bits */
+  .anatomy-row { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: center; margin-top: 36px; }
+  @media (max-width: 880px) { .anatomy-row { grid-template-columns: 1fr; } }
+  .anatomy-list { display: flex; flex-direction: column; gap: 12px; }
+  .anatomy-row__item {
+    display: grid; grid-template-columns: 56px 1fr;
+    align-items: start; gap: 12px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--primary);
+    border-radius: 4px;
+  }
+  .anatomy-row__num { font-family: 'Bungee', monospace; color: var(--primary); font-size: 18px; }
+  .anatomy-row__lbl { font-family: 'Archivo Black', sans-serif; font-size: 13px; letter-spacing: 0.1em; }
+  .anatomy-row__desc { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; line-height: 1.4; }
+
+  .rarity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 28px; }
+  .rarity-tile {
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--r-color, var(--primary));
+    box-shadow: 0 0 30px var(--r-glow);
+  }
+  .rarity-tile__name { font-family: 'Bungee', sans-serif; font-size: 22px; color: var(--r-color); letter-spacing: 0.05em; }
+  .rarity-tile__sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.2em; margin-top: 4px; }
+  .rarity-tile__odds { font-family: 'Archivo Black', sans-serif; font-size: 26px; margin: 12px 0 6px; }
+  .rarity-tile__desc { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+  .sfx-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 24px; }
+  .sfx-item {
+    padding: 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .sfx-item:hover { background: rgba(79,70,229,0.12); transform: translateY(-2px); }
+  .sfx-item__name { font-family: 'Bungee', sans-serif; font-size: 14px; letter-spacing: 0.05em; }
+  .sfx-item__desc { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .sfx-item__hint { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--accent); letter-spacing: 0.15em; margin-top: 6px; }
+
+  .flow-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 28px; }
+  @media (max-width: 880px) { .flow-strip { grid-template-columns: repeat(2, 1fr); } }
+  .flow-step {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 16px 14px;
+    position: relative;
+  }
+  .flow-step__n {
+    position: absolute; top: -10px; left: 12px;
+    background: var(--secondary);
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bungee', sans-serif; font-size: 11px;
+  }
+  .flow-step__name { font-family: 'Archivo Black', sans-serif; font-size: 13px; letter-spacing: 0.1em; margin-top: 6px; }
+  .flow-step__d { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 6px; line-height: 1.45; }
+
+  .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+  @media (max-width: 880px) { .tech-grid { grid-template-columns: 1fr; } }
+  .tech-block {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .tech-block h4 { font-family: 'Bungee', sans-serif; font-size: 14px; color: var(--accent); margin: 0 0 12px; letter-spacing: 0.1em; }
+  .tech-block ul { margin: 0; padding: 0 0 0 18px; }
+  .tech-block li { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 8px; line-height: 1.5; }
+  .tech-block code { background: rgba(0,0,0,0.45); padding: 1px 6px; border-radius: 3px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fff36a; }
+
+  .pack-poster {
+    display: grid; grid-template-columns: 320px 1fr; gap: 36px; align-items: center; margin-top: 36px;
+  }
+  @media (max-width: 880px) { .pack-poster { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="doc">
+
+<div class="doc__hero">
+  <div class="doc__inner">
+    <div class="tag">DESIGN DOC · v0.1 · PROTOTYPE</div>
+    <h1 class="doc__title">PRINTR <em>PACK.</em></h1>
+    <p class="doc__lede">
+      A collectible-card NFT drop set in the PRINTRN universe. Each <strong>pack</strong> is 5 cNFTs of the cast you already know — PRINTRN himself, Reddie, Blu, Bun-Bun, the green blob, the Tifosi, the Heist crew — packaged as a foil pouch you literally rip open in the browser. Holos sparkle. Legendaries shimmer. The badge architecture you already have ports 1:1.
+    </p>
+    <div class="kgrid" style="margin-top:32px;max-width:880px">
+      <div class="kcard">
+        <div class="kcard__k">FORMAT</div>
+        <div class="kcard__v">5×1</div>
+        <div class="kcard__d">5 cards per pack. 1 guaranteed Uncommon+.</div>
+      </div>
+      <div class="kcard">
+        <div class="kcard__k">SERIES 01</div>
+        <div class="kcard__v">20 CARDS</div>
+        <div class="kcard__d">6 Common · 5 Uncommon · 5 Rare · 3 Epic · 1 Legendary.</div>
+      </div>
+      <div class="kcard">
+        <div class="kcard__k">CHAIN</div>
+        <div class="kcard__v">cNFT</div>
+        <div class="kcard__d">Same Merkle tree, same Pinata pipeline as the badge.</div>
+      </div>
+      <div class="kcard">
+        <div class="kcard__k">EXPERIENCE</div>
+        <div class="kcard__v">RIP IT</div>
+        <div class="kcard__d">3D foil pack, paper-rip SFX, holo card reveal.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── INTERACTIVE PROTOTYPE ─────────────── -->
+<div class="doc__section doc__section--demo">
+  <div class="doc__inner" style="text-align:center;padding-top:32px;padding-bottom:0">
+    <div class="tag" style="background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.4);color:#ffc2c2">LIVE PROTOTYPE · CLICK TO RIP</div>
+    <h2 class="doc__h2" style="margin-bottom:12px">Try the rip.</h2>
+    <p class="doc__p" style="margin:0 auto">Click the pack to tear it open. Click each card to flip. Toggle SFX in the top-right. Pull a new pack any time — the odds table is live in <code style="color:#fff36a;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:3px">roster.js</code>.</p>
+  </div>
+  <div id="rip-mount"></div>
+  <div class="controls">
+    <button id="new-pack" class="btn btn--primary">↻ RIP ANOTHER</button>
+    <button id="flip-all" class="btn btn--ghost">FLIP ALL</button>
+  </div>
+</div>
+
+<!-- ─────────────── CARD ANATOMY ─────────────── -->
+<div class="doc__section">
+  <div class="doc__inner">
+    <div class="doc__h">01 · CARD ANATOMY</div>
+    <h2 class="doc__h2">One card. Seven slots.</h2>
+    <p class="doc__p">Every NFT in Series 01 follows this layout. Same structure as the existing badge — header bar, art zone, identity strip, stat row, foil border keyed to rarity — so we can reuse the badge's metadata pipeline almost verbatim.</p>
+    <div class="anatomy-row">
+      <div id="anatomy-card-mount" style="display:flex;justify-content:center"></div>
+      <div class="anatomy-list">
+        <div class="anatomy-row__item"><div class="anatomy-row__num">1</div><div><div class="anatomy-row__lbl">HEADER BAR</div><div class="anatomy-row__desc">Series + card ID on the left, rarity label on the right. Black bar, mirrors the badge.</div></div></div>
+        <div class="anatomy-row__item"><div class="anatomy-row__num">2</div><div><div class="anatomy-row__lbl">SERIAL</div><div class="anatomy-row__desc"><code style="background:rgba(0,0,0,0.4);padding:1px 4px;border-radius:2px;font-size:11px;color:#fff36a">NNN / EDITION_SIZE</code>. Increments on mint. Burned into the PNG.</div></div></div>
+        <div class="anatomy-row__item"><div class="anatomy-row__num">3</div><div><div class="anatomy-row__lbl">RARITY STAMP</div><div class="anatomy-row__desc">Pink-slip style ink stamp, tilted 8°, colored to rarity. Marketing-visible.</div></div></div>
+        <div class="anatomy-row__item"><div class="anatomy-row__num">4</div><div><div class="anatomy-row__lbl">CHARACTER ART</div><div class="anatomy-row__desc">230×280 art zone with halftone overlay. Real renders dropped in via existing Pinata flow.</div></div></div>
+        <div class="anatomy-row__item"><div class="anatomy-row__num">5</div><div><div class="anatomy-row__lbl">NAME + HANDLE + DEPT</div><div class="anatomy-row__desc">Bungee display name, X handle, department. Same trait keys as the badge: <code style="background:rgba(0,0,0,0.4);padding:1px 4px;border-radius:2px;font-size:11px;color:#fff36a">{name}</code>, <code style="background:rgba(0,0,0,0.4);padding:1px 4px;border-radius:2px;font-size:11px;color:#fff36a">{handle}</code>, <code style="background:rgba(0,0,0,0.4);padding:1px 4px;border-radius:2px;font-size:11px;color:#fff36a">{dept}</code>.</div></div></div>
+        <div class="anatomy-row__item"><div class="anatomy-row__num">6</div><div><div class="anatomy-row__lbl">FLAVOR TEXT</div><div class="anatomy-row__desc">One-line lore. Italic JetBrains Mono. Can be Gemini-generated like the badge title.</div></div></div>
+        <div class="anatomy-row__item"><div class="anatomy-row__num">7</div><div><div class="anatomy-row__lbl">STAT ROW</div><div class="anatomy-row__desc">CLR · CFE · MEM · STM — Clearance, Coffee, Memes, Stamina. 0–10. Drives future game mechanics.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── RARITY ─────────────── -->
+<div class="doc__section doc__section--dark">
+  <div class="doc__inner">
+    <div class="doc__h">02 · RARITY SYSTEM</div>
+    <h2 class="doc__h2">Five tiers. Office hierarchy.</h2>
+    <p class="doc__p">Pack odds are weighted: 4 weighted draws + 1 guaranteed Uncommon-or-better in the last slot. Tweak weights in <code style="color:#fff36a;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:3px">RARITY_STYLE.weight</code>.</p>
+    <div id="rarity-mount" class="rarity-grid"></div>
+  </div>
+</div>
+
+<!-- ─────────────── ROSTER ─────────────── -->
+<div class="doc__section">
+  <div class="doc__inner">
+    <div class="doc__h">03 · ROSTER · 20 CARDS</div>
+    <h2 class="doc__h2">The Office Files.</h2>
+    <p class="doc__p">Proposed roster. Edit <code style="color:#fff36a;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:3px">roster.js</code> to add/remove characters before mint. Art drops into <code style="color:#fff36a;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:3px">assets/cards/&lt;id&gt;.jpg</code> and the existing Pinata group.</p>
+    <div id="roster-mount"></div>
+  </div>
+</div>
+
+<!-- ─────────────── PACK DESIGN ─────────────── -->
+<div class="doc__section doc__section--dark">
+  <div class="doc__inner">
+    <div class="doc__h">04 · PACK ARTWORK</div>
+    <h2 class="doc__h2">Foil pouch. Mascot front and centre.</h2>
+    <p class="doc__p">240×360 mylar packet. Front: holographic foil with PRINTRN wordmark + mascot. Back: pull odds + serial. Tearable on the top with a perforated notch. The pack itself is a cNFT that burns on rip — the user's wallet sees 5 new card NFTs and the pack vanishes.</p>
+    <div class="pack-poster">
+      <div style="display:flex;justify-content:center;align-items:center;height:480px;perspective:1000px">
+        <div class="pack" style="--pack-y:-22deg;--pack-x:-12deg">
+          <div class="pack__face pack__face--front foil-rainbow">
+            <div class="pack__brand">
+              <div class="pack__top-strip">PRINTR · OFFICE SUPPLIES</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+                <div class="pack__logo">PRINT<em>RN</em></div>
+                <div class="pack__sub">PACK · S1</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+                <img class="pack__char" src="assets/mascot-cutout.png" alt="" />
+                <div class="pack__count">5 CARDS</div>
+              </div>
+            </div>
+            <div class="pack__notch"></div>
+          </div>
+          <div class="pack__face pack__face--right"></div>
+          <div class="pack__face pack__face--left"></div>
+          <div class="pack__face pack__face--top"></div>
+          <div class="pack__face pack__face--bottom"></div>
+        </div>
+      </div>
+      <div>
+        <div class="anatomy-list">
+          <div class="anatomy-row__item"><div class="anatomy-row__num">A</div><div><div class="anatomy-row__lbl">FOIL FACE</div><div class="anatomy-row__desc">Animated conic-gradient holo. Same shader pattern used on the Epic/Legendary cards.</div></div></div>
+          <div class="anatomy-row__item"><div class="anatomy-row__num">B</div><div><div class="anatomy-row__lbl">TEAR NOTCH</div><div class="anatomy-row__desc">Dashed perforation. The tear animation clip-paths the top off along a ragged edge.</div></div></div>
+          <div class="anatomy-row__item"><div class="anatomy-row__num">C</div><div><div class="anatomy-row__lbl">PACK BACK</div><div class="anatomy-row__desc">Lore + odds + series number. Visible when the pack spins 180°.</div></div></div>
+          <div class="anatomy-row__item"><div class="anatomy-row__num">D</div><div><div class="anatomy-row__lbl">MASCOT</div><div class="anatomy-row__desc">The Intern is the brand. Hero-shot on every pack.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── RIP FLOW ─────────────── -->
+<div class="doc__section">
+  <div class="doc__inner">
+    <div class="doc__h">05 · RIP FLOW</div>
+    <h2 class="doc__h2">Six beats. Twelve seconds.</h2>
+    <p class="doc__p">Every rip follows the same choreography so users get the dopamine ritual right.</p>
+    <div class="flow-strip">
+      <div class="flow-step"><div class="flow-step__n">1</div><div class="flow-step__name">FLOAT</div><div class="flow-step__d">Pack hovers + slow Y-rotate. Foil shimmer cycles.</div></div>
+      <div class="flow-step"><div class="flow-step__n">2</div><div class="flow-step__name">TAP</div><div class="flow-step__d">Click anywhere on pack → pack locks, mouse-parallax tilt freezes.</div></div>
+      <div class="flow-step"><div class="flow-step__n">3</div><div class="flow-step__name">TEAR</div><div class="flow-step__d">Top lid clip-paths along a ragged edge + flies off-screen. Paper-rip SFX, 0.9s.</div></div>
+      <div class="flow-step"><div class="flow-step__n">4</div><div class="flow-step__name">FAN</div><div class="flow-step__d">5 cards burst from inside, fan into an arc. Staggered whoosh SFX.</div></div>
+      <div class="flow-step"><div class="flow-step__n">5</div><div class="flow-step__name">FLIP</div><div class="flow-step__d">User clicks each card. Card flips, holo cards shimmer, rare+ chimes.</div></div>
+      <div class="flow-step"><div class="flow-step__n">6</div><div class="flow-step__name">PULL</div><div class="flow-step__d">Summary banner. Best-rarity glow fills stage. "RIP ANOTHER" CTA.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── SOUND ─────────────── -->
+<div class="doc__section doc__section--dark">
+  <div class="doc__inner">
+    <div class="doc__h">06 · SOUND DESIGN</div>
+    <h2 class="doc__h2">All procedural. Zero asset bytes.</h2>
+    <p class="doc__p">Every SFX is generated in-browser with Web Audio (noise, oscillators, filters, envelopes). No audio files to host, no rights to clear. Click any tile to preview. Swap any of these for licensed samples later by replacing the function body in <code style="color:#fff36a;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:3px">pack-rip.jsx</code>.</p>
+    <div id="sfx-mount" class="sfx-list"></div>
+  </div>
+</div>
+
+<!-- ─────────────── TECH ─────────────── -->
+<div class="doc__section">
+  <div class="doc__inner">
+    <div class="doc__h">07 · INTEGRATION</div>
+    <h2 class="doc__h2">Pipeline. Same as the badge.</h2>
+    <div class="tech-grid">
+      <div class="tech-block">
+        <h4>METADATA SCHEMA</h4>
+        <ul>
+          <li>One <code>metadata.json</code> per card, pinned to Pinata under a new group <code>printr-pack-s1</code>.</li>
+          <li>Attribute schema mirrors badge: <code>Name</code>, <code>Handle</code>, <code>Department</code>, <code>Rarity</code>, <code>Series</code>, <code>Edition</code>, plus <code>Clearance</code>, <code>Coffee</code>, <code>Memes</code>, <code>Stamina</code>.</li>
+          <li>Image: 560×784 PNG rendered server-side using the same <code>renderBadgePng()</code> pattern in <code>api/src/badge.ts</code>.</li>
+        </ul>
+      </div>
+      <div class="tech-block">
+        <h4>ON-CHAIN</h4>
+        <ul>
+          <li>Reuse the existing Merkle tree. Mint 5 leaves per pack-open transaction.</li>
+          <li>The pack itself is a separate cNFT that gets burned via Bubblegum <code>burn</code> in the same tx as the 5 mints.</li>
+          <li>New collection mint for cards (so they're filterable separately on Tensor/ME); same parent authority.</li>
+        </ul>
+      </div>
+      <div class="tech-block">
+        <h4>BACKEND ROUTES</h4>
+        <ul>
+          <li><code>POST /api/pack/buy</code> — debit PRINTRN, mint 1 pack cNFT.</li>
+          <li><code>POST /api/pack/rip</code> — accept pack mint, server-side <code>drawPack()</code>, mint 5 cards + burn pack.</li>
+          <li><code>GET /api/pack/collection/:wallet</code> — list owned cards for the binder UI.</li>
+        </ul>
+      </div>
+      <div class="tech-block">
+        <h4>RARITY ENGINE</h4>
+        <ul>
+          <li>Draw logic in <code>roster.js → drawPack()</code> mirrors what the server should do (Mulberry32 seeded by tx signature for verifiability).</li>
+          <li>Weights live in <code>RARITY_STYLE</code> — edit there to retune odds.</li>
+          <li>Edition caps tracked in SQLite, decremented per mint. When edition is sold out, the rarity engine skips it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── NEXT STEPS ─────────────── -->
+<div class="doc__section doc__section--dark">
+  <div class="doc__inner">
+    <div class="doc__h">08 · NEXT</div>
+    <h2 class="doc__h2">Before mint day.</h2>
+    <ol style="font-size:15px;color:rgba(255,255,255,0.78);line-height:1.8;max-width:760px;padding-left:18px">
+      <li><strong>Lock the roster.</strong> Approve the 20 names + handles in <code style="color:#fff36a;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:3px">roster.js</code>, or swap any.</li>
+      <li><strong>Generate art.</strong> 20 character renders at 560×560 — your other agent can batch these from the SVG placeholders.</li>
+      <li><strong>Pack pricing.</strong> Decide pack cost in PRINTRN.</li>
+      <li><strong>Edition caps.</strong> Per-card edition size (e.g. Common 1024 / Uncommon 512 / Rare 256 / Epic 64 / Legendary 16).</li>
+      <li><strong>Wire up <code style="color:#fff36a;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:3px">/api/pack/*</code></strong> with the schema above.</li>
+      <li><strong>Embed this rip widget</strong> as the <code style="color:#fff36a;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:3px">vault.html → /rip</code> route. Drop-in: it's one React component.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ─────────────── SCRIPTS ─────────────── -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="roster.js"></script>
+<script type="text/babel" src="card-face.jsx"></script>
+<script type="text/babel" src="pack-rip.jsx"></script>
+
+<script type="text/babel">
+const { useEffect, useState, useRef } = React;
+
+// ── Mount the PackRip widget ─────────────────────────────────
+function RipApp() {
+  const [resetKey, setResetKey] = useState(0);
+
+  useEffect(() => {
+    const newBtn = document.getElementById('new-pack');
+    const flipBtn = document.getElementById('flip-all');
+    const newH = () => setResetKey(k => k + 1);
+    const flipH = () => {
+      const slots = document.querySelectorAll('#rip-mount .fan__slot:not(.is-flipped)');
+      slots.forEach((s, i) => setTimeout(() => s.click(), i * 180));
+    };
+    newBtn?.addEventListener('click', newH);
+    flipBtn?.addEventListener('click', flipH);
+    return () => {
+      newBtn?.removeEventListener('click', newH);
+      flipBtn?.removeEventListener('click', flipH);
+    };
+  }, []);
+
+  return <PackRip key={resetKey} />;
+}
+ReactDOM.createRoot(document.getElementById('rip-mount')).render(<RipApp />);
+
+// ── Anatomy sample card ──────────────────────────────────────
+const anatomySample = ROSTER.find(c => c.id === 'PRT-205') || ROSTER[0];
+ReactDOM.createRoot(document.getElementById('anatomy-card-mount'))
+  .render(<CardFront data={anatomySample} size="lg" />);
+
+// ── Rarity tiles ─────────────────────────────────────────────
+function RarityTiles() {
+  const items = [
+    { key: 'COMMON',    odds: '60%',  desc: 'Cream paper, black header, no foil. The everyday office cast.' },
+    { key: 'UNCOMMON',  odds: '25%',  desc: 'Green ink-stamp accent. Dept specialists.' },
+    { key: 'RARE',      odds: '10%',  desc: 'Indigo trim + heavier shadow. Named characters from the lore.' },
+    { key: 'EPIC',      odds: '4%',   desc: 'Rotating holographic border. Rare animation.' },
+    { key: 'LEGENDARY', odds: '1%',   desc: 'Full holo background + gold foil. Card-back ceremony.' },
+  ];
+  return (
+    <>
+      {items.map(it => {
+        const s = RARITY_STYLE[it.key];
+        return (
+          <div key={it.key} className="rarity-tile" style={{'--r-color': s.color, '--r-glow': s.glow}}>
+            <div className="rarity-tile__name">{s.label}</div>
+            <div className="rarity-tile__sub">{it.key}</div>
+            <div className="rarity-tile__odds">{it.odds}</div>
+            <div className="rarity-tile__desc">{it.desc}</div>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+ReactDOM.createRoot(document.getElementById('rarity-mount')).render(<RarityTiles />);
+
+// ── Roster grid ──────────────────────────────────────────────
+function RosterGrid() {
+  const grouped = {};
+  ROSTER.forEach(c => { (grouped[c.rarity] = grouped[c.rarity] || []).push(c); });
+  const order = ['LEGENDARY', 'EPIC', 'RARE', 'UNCOMMON', 'COMMON'];
+  return (
+    <>
+      {order.map(rar => {
+        const s = RARITY_STYLE[rar];
+        const cards = grouped[rar] || [];
+        return (
+          <div key={rar} className="roster__group">
+            <h3 className="roster__group-h" style={{color: s.color}}>{s.label} · {rar}</h3>
+            <div className="roster__group-meta">{cards.length} CARDS · {s.weight}% WEIGHT</div>
+            <div className="roster">
+              {cards.map(c => <CardFront key={c.id} data={c} size="xs" />)}
+            </div>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+ReactDOM.createRoot(document.getElementById('roster-mount')).render(<RosterGrid />);
+
+// ── SFX preview tiles ────────────────────────────────────────
+function SfxList() {
+  const ctxRef = useRef(null);
+  const ensure = () => {
+    if (!ctxRef.current) ctxRef.current = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctxRef.current.state === 'suspended') ctxRef.current.resume();
+    return ctxRef.current;
+  };
+  const playRip = () => {
+    const c = ensure(); const dur = 0.9;
+    const buf = c.createBuffer(1, c.sampleRate * dur, c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      const t = i / data.length;
+      data[i] = (Math.random()*2-1) * (1 - t*0.6) * (1 - Math.pow(Math.sin(t*60),2)*0.35);
+    }
+    const src = c.createBufferSource(); src.buffer = buf;
+    const bp = c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2400; bp.Q.value=1.2;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.55, c.currentTime+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+dur);
+    src.connect(bp); bp.connect(g); g.connect(c.destination); src.start();
+  };
+  const playWhoosh = () => {
+    const c = ensure(); const dur=0.35;
+    const buf = c.createBuffer(1, c.sampleRate*dur, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i=0;i<d.length;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/d.length,1.5);
+    const src=c.createBufferSource(); src.buffer=buf;
+    const lp=c.createBiquadFilter(); lp.type='lowpass';
+    lp.frequency.setValueAtTime(900, c.currentTime);
+    lp.frequency.exponentialRampToValueAtTime(180, c.currentTime+dur);
+    const g=c.createGain(); g.gain.setValueAtTime(0.3, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime+dur);
+    src.connect(lp); lp.connect(g); g.connect(c.destination); src.start();
+  };
+  const playChime = (freq=880) => {
+    const c = ensure();
+    const o = c.createOscillator(); const g = c.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(freq, c.currentTime);
+    g.gain.setValueAtTime(0.0001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.2, c.currentTime+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+0.6);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.6);
+  };
+  const playShimmer = () => {
+    playChime(2093); setTimeout(() => playChime(2637), 80); setTimeout(() => playChime(3136), 160);
+  };
+  const playFanfare = () => {
+    playChime(523); setTimeout(()=>playChime(659),140); setTimeout(()=>playChime(784),280); setTimeout(()=>playChime(1047),420);
+  };
+
+  const items = [
+    { name: 'PAPER RIP',         desc: 'Filtered noise burst w/ stutter. Plays at pack-open.', play: playRip },
+    { name: 'CARD WHOOSH',       desc: 'Low-passed pink noise sweep. Per-card on fan-out.',    play: playWhoosh },
+    { name: 'COMMON CHIME',      desc: 'Triangle 880Hz. Card flip baseline.',                  play: () => playChime(880) },
+    { name: 'RARE CHIME',        desc: 'Triangle 523Hz, longer decay. Rare card reveal.',      play: () => playChime(523) },
+    { name: 'HOLO SHIMMER',      desc: 'Three sine waves cascading C7→G7. Epic/Legendary.',    play: playShimmer },
+    { name: 'LEGENDARY FANFARE', desc: 'Major arpeggio. Full legendary pack.',                  play: playFanfare },
+  ];
+
+  return (
+    <>
+      {items.map(it => (
+        <div key={it.name} className="sfx-item" onClick={it.play}>
+          <div className="sfx-item__name">{it.name}</div>
+          <div className="sfx-item__desc">{it.desc}</div>
+          <div className="sfx-item__hint">▶ CLICK TO PREVIEW</div>
+        </div>
+      ))}
+    </>
+  );
+}
+ReactDOM.createRoot(document.getElementById('sfx-mount')).render(<SfxList />);
+</script>
+</body>
+</html>
